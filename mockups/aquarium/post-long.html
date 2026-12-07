@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long post mock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://mozumasu.com/brand.css">
+<link rel="stylesheet" href="aquarium.css">
+</head>
+<body data-depth>
+  <canvas id="tank" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="page">
+    <header>
+      <a class="brand" href="https://mozumasu.com/"><img src="https://mozumasu.com/icon-64.png" alt="" width="28" height="28"><span>mozumasu</span></a>
+      <nav class="top" aria-label="sites">
+        <a href="https://talks.mozumasu.com/">Talks</a><span aria-hidden="true">/</span>
+        <a href="index.html" aria-current="page">Blog</a><span aria-hidden="true">/</span>
+        <a href="https://x.com/mozumasu">X</a><span aria-hidden="true">/</span>
+        <a href="https://github.com/mozumasu">GitHub</a>
+      </nav>
+    </header>
+    <main>
+      <div class="exhibit">
+        <div class="no">EXHIBIT No.003</div>
+        <h1>EKS Auto Mode に移行して消えた設定たち</h1>
+        <div class="meta"><time>2026.09.14</time><span>約 14 分</span><a href="#">#aws</a><a href="#">#eks</a><a href="#">#terraform</a></div>
+        <div class="rule"></div>
+      </div>
+      <article class="prose">
+        <p>社内の EKS クラスターを Auto Mode に移行しました。ノードグループ、Karpenter、AWS Load Balancer Controller、EBS CSI ドライバーといった、これまで自分たちで入れて面倒を見ていた部品の多くが、AWS の管理に移ります。この記事では、移行の前後で Terraform のコードから何が消え、何が残ったかを順に書きます。</p>
+        <p>先に結論を書くと、クラスター周りの Terraform は <strong>約 1,400 行から 600 行ほど</strong>に減りました。一方で、ノードの中で何が動いているかを自分で確かめる手段は少なくなったので、監視の作り方は見直しが要りました。</p>
+
+        <h2>移行前の構成</h2>
+        <p>移行前のクラスターは、マネージドノードグループの上で Karpenter を動かす、よくある構成でした。アドオンは Helm と EKS アドオンが混ざっていて、どれをどこで入れたかを把握するのに毎回コードを読み返していました。</p>
+        <table>
+          <thead><tr><th>部品</th><th>入れ方</th><th>Auto Mode 後</th></tr></thead>
+          <tbody>
+            <tr><td>ノード</td><td>マネージドノードグループ + Karpenter</td><td>AWS 管理</td></tr>
+            <tr><td>ロードバランサー</td><td>AWS Load Balancer Controller (Helm)</td><td>AWS 管理</td></tr>
+            <tr><td>ストレージ</td><td>EBS CSI ドライバー (EKS アドオン)</td><td>AWS 管理</td></tr>
+            <tr><td>DNS</td><td>CoreDNS (EKS アドオン)</td><td>AWS 管理</td></tr>
+            <tr><td>Argo CD</td><td>Helm</td><td>EKS Capability</td></tr>
+            <tr><td>external-dns</td><td>Helm</td><td>そのまま</td></tr>
+          </tbody>
+        </table>
+
+        <h2>消えたもの</h2>
+        <h3>ノードグループと起動テンプレート</h3>
+        <p>いちばん大きく減ったのはノード周りです。起動テンプレート、ノードの IAM ロール、ユーザーデータ、AMI の更新の仕組みがまとめてなくなりました。Auto Mode では <code>NodePool</code> と <code>NodeClass</code> を Kubernetes のリソースとして書くだけで、ノードの起動と入れ替えは AWS 側が行います。</p>
+<pre><code><span class="c"># 移行前: 起動テンプレートとノードグループ (抜粋)</span>
+<span class="k">resource</span> <span class="s">"aws_launch_template"</span> <span class="s">"node"</span> {
+  name_prefix   = <span class="s">"eks-node-"</span>
+  image_id      = data.aws_ssm_parameter.eks_ami.value
+  instance_type = <span class="s">"m7g.large"</span>
+  user_data     = base64encode(templatefile(<span class="s">"${path.module}/userdata.sh"</span>, {
+    cluster_name = aws_eks_cluster.this.name
+  }))
+}
+
+<span class="k">resource</span> <span class="s">"aws_eks_node_group"</span> <span class="s">"system"</span> {
+  cluster_name  = aws_eks_cluster.this.name
+  node_role_arn = aws_iam_role.node.arn
+  subnet_ids    = var.private_subnet_ids
+  launch_template {
+    id      = aws_launch_template.node.id
+    version = aws_launch_template.node.latest_version
+  }
+  scaling_config { min_size = 2, max_size = 4, desired_size = 2 }
+}</code></pre>
+        <p>移行後は、クラスターのリソースで Auto Mode を有効にするだけです。</p>
+<div class="code"><div class="code-head"><span>eks.tf</span></div><pre><code><span class="line"><span class="k">resource</span> <span class="s">"aws_eks_cluster"</span> <span class="s">"this"</span> {</span>
+<span class="line">  name = <span class="s">"main"</span></span>
+<span class="line hl">  compute_config {</span>
+<span class="line hl">    enabled       = <span class="k">true</span></span>
+<span class="line hl">    node_pools    = [<span class="s">"general-purpose"</span>, <span class="s">"system"</span>]</span>
+<span class="line hl">    node_role_arn = aws_iam_role.auto_node.arn</span>
+<span class="line hl">  }</span>
+<span class="line">  storage_config { block_storage { enabled = <span class="k">true</span> } }</span>
+<span class="line">  kubernetes_network_config { elastic_load_balancing { enabled = <span class="k">true</span> } }</span>
+<span class="line">}</span></code></pre></div>
+
+        <h3>Karpenter</h3>
+        <p>Auto Mode の中身は Karpenter なので、自前の Karpenter は丸ごと消せました。Helm リリース、コントローラーの IAM ロール、SQS の割り込みキュー、EventBridge のルールの 4 つです。<code>NodePool</code> の書き方はほぼ同じですが、<code>NodeClass</code> の API グループが <code>eks.amazonaws.com</code> に変わる点に注意が要ります。</p>
+        <div class="note"><b>メモ</b> 　既存の <code>NodePool</code> をそのまま apply すると、API グループの違いで別のリソースとして作られます。古いほうを消す前に、新しいノードに Pod が移ったことを確かめてください。</div>
+
+        <h3>AWS Load Balancer Controller</h3>
+        <p>Ingress と Service の <code>type: LoadBalancer</code> は、Auto Mode の組み込みのコントローラーが扱います。<code>IngressClass</code> の <code>controller</code> を <code>eks.amazonaws.com/alb</code> に変える必要があり、ここで一度ロードバランサーが作り直されました。</p>
+        <div class="code"><div class="code-head"><span>ingressclass.yaml</span><span class="lang">diff</span></div><pre><code><span class="line">apiVersion: networking.k8s.io/v1</span>
+<span class="line">kind: IngressClass</span>
+<span class="line">metadata:</span>
+<span class="line">  name: alb</span>
+<span class="line">spec:</span>
+<span class="line del">  controller: ingress.k8s.aws/alb</span>
+<span class="line add">  controller: eks.amazonaws.com/alb</span></code></pre></div>
+        <ol>
+          <li>新しい <code>IngressClass</code> を作る</li>
+          <li>Ingress を 1 つずつ新しいクラスに付け替える
+            <ul><li>付け替えると ALB が新しく作られる</li><li>external-dns が Route 53 のレコードを書き換えるまで数分かかる</li></ul>
+          </li>
+          <li>すべて移ったら、古いコントローラーの Helm リリースを消す</li>
+        </ol>
+
+        <figure><div class="img">ここに構成図が入る (16:9)</div><figcaption>移行後の構成。点線の部品は AWS の管理に移った</figcaption></figure>
+
+        <hr>
+
+        <h2>残ったもの</h2>
+        <p>すべてが消えたわけではありません。external-dns、cert-manager、監視のエージェントは今までどおり自分たちで入れています。Argo CD は EKS Capability に移しましたが、これは Auto Mode とは別の機能なので、別の記事で書きます。</p>
+        <p>また、ノードに SSH や SSM で入れなくなったので、ノードの中のログを見る手段がなくなりました。代わりに <code>NodeDiagnostic</code> リソースでログを S3 に集める手順を用意しています。</p>
+<pre><code>kubectl apply -f - &lt;&lt;EOF
+apiVersion: eks.amazonaws.com/v1alpha1
+kind: NodeDiagnostic
+metadata:
+  name: i-0123456789abcdef0
+spec:
+  logCapture:
+    destination: https://example-bucket.s3.amazonaws.com/presigned-url-that-is-quite-long-and-should-scroll-horizontally
+EOF</code></pre>
+
+        <h2>おわりに</h2>
+        <p>Terraform のコードが半分以下になり、AMI の更新を追いかける作業もなくなりました。その分、ノードの中で何が起きているかは見えにくくなったので、障害のときに何を見るかを先に決めておくのが大事だと感じました。</p>
+        <blockquote>次の記事では、Argo CD を EKS Capability に移したときのロールの移行を書く予定です。</blockquote>
+        <p>長い記事を最後まで読んだときに、背景がどこまで暗くなるかを確かめるための段落です。ここまで来ると、光の筋はほとんど見えなくなっているはずです。</p>
+      </article>
+    </main>
+    <footer>
+      <div>© 2026 mozumasu</div>
+      <div><a href="https://mozumasu.com/">mozumasu.com</a> · RSS · blog.mozumasu.com</div>
+    </footer>
+  </div>
+  <script src="aquarium.js" defer></script>
+</body>
+</html>

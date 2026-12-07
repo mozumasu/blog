@@ -69,3 +69,51 @@ nav.top a[aria-current="page"] { text-decoration-color: var(--glow); }
   .prose { padding: 16px 20px 64px; font-size: 15.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .tank, .tank .window span { transition: none; } }
+
+/* 長い記事で使う要素 */
+.prose h3 { margin-top: 2.1em; font-size: 1.15em; font-weight: 500; color: #fff; }
+.prose ol { padding-left: 1.6em; }
+.prose ol li::marker { font-family: var(--font-m); font-size: 0.85em; }
+.prose li + li { margin-top: 0.35em; }
+.prose li > ul, .prose li > ol { margin-top: 0.35em; }
+.prose strong { color: #fff; font-weight: 500; }
+.prose pre code { font-family: inherit; }
+.prose pre .c { color: rgba(214,240,247,0.45); }
+.prose pre .k { color: #ff9e7a; }
+.prose pre .s { color: #a8e6a1; }
+.prose hr { border: 0; height: 1px; margin: 3em 0; background: linear-gradient(90deg, rgba(127,227,245,0), rgba(127,227,245,0.5), rgba(127,227,245,0)); }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.9em; display: block; overflow-x: auto; }
+.prose th, .prose td { padding: 0.55em 0.9em; border-bottom: 1px solid var(--tank-line); text-align: left; white-space: nowrap; }
+.prose th { color: var(--glow); font-family: var(--font-m); font-size: 0.8em; letter-spacing: 0.12em; font-weight: 400; }
+.prose figure { margin-top: 1.8em; }
+.prose figure .img { aspect-ratio: 16 / 9; border-radius: 14px; display: grid; place-items: center; font-size: 13px; color: var(--tank-mute);
+  background: radial-gradient(70% 80% at 50% 0%, rgba(127,227,245,0.2), rgba(127,227,245,0) 70%), #061c2c; box-shadow: inset 0 0 0 1px var(--tank-line); }
+.prose figcaption { margin-top: 0.6em; font-size: 0.8em; color: var(--tank-mute); text-align: center; }
+.prose .note { padding: 14px 18px; border-radius: 12px; background: rgba(127,227,245,0.07); box-shadow: inset 0 0 0 1px var(--tank-line); font-size: 0.94em; }
+.prose .note b { color: var(--glow); font-weight: 500; }
+
+/* コードブロック: ファイル名、コピー、行のハイライトと差分 (Astro では Shiki の transformer で付ける) */
+.prose .code { position: relative; }
+.prose .code-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px 8px 16px; border-radius: 14px 14px 0 0;
+  background: rgba(127,227,245,0.08); box-shadow: inset 0 0 0 1px var(--tank-line); font-family: var(--font-m); font-size: 11px; letter-spacing: 0.06em; color: var(--tank-mute); }
+.prose .code-head .lang { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--glow); margin-right: 64px; }
+.prose .code-head + pre { margin-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+.prose pre { position: relative; }
+.prose pre { scrollbar-color: rgba(127,227,245,0.3) transparent; scrollbar-width: thin; }
+/* code を grid にすると、行の間の改行 (空白だけのテキスト) が描かれず、.line を 1 行ずつのブロックにできる。
+   幅は内容に合わせて広げ、横にスクロールしてもハイライトの帯が右端まで続くようにする */
+.prose pre code { display: grid; width: max-content; min-width: calc(100% + 40px); margin: 0 -20px; }
+.prose pre .line { padding: 0 20px; }
+.prose pre .line.hl { background: rgba(127,227,245,0.10); box-shadow: inset 3px 0 0 var(--glow); }
+.prose pre .line.add { background: rgba(120,220,140,0.12); box-shadow: inset 3px 0 0 #78dc8c; }
+.prose pre .line.del { background: rgba(255,120,120,0.10); box-shadow: inset 3px 0 0 #ff7878; opacity: 0.75; }
+.prose pre .line { position: relative; }
+.prose pre .line.add::before { content: "+"; color: #78dc8c; position: absolute; left: 8px; }
+.prose pre .line.del::before { content: "-"; color: #ff7878; position: absolute; left: 8px; }
+.copy { position: absolute; top: 8px; right: 8px; z-index: 1; padding: 5px 10px; border: 0; border-radius: 8px; cursor: pointer;
+  font: 10px/1 var(--font-m); letter-spacing: 0.14em; text-transform: uppercase; color: var(--tank-mute);
+  background: rgba(6,28,44,0.85); box-shadow: inset 0 0 0 1px var(--tank-line); opacity: 0; transition: opacity 0.2s, color 0.2s; }
+.prose .code:hover .copy, .prose pre:hover .copy, .copy:focus-visible, .copy.done { opacity: 1; }
+.copy:hover { color: var(--glow); }
+.copy.done { color: #021018; background: var(--glow); }
+@media (hover: none) { .copy { opacity: 1; } }

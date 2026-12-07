@@ -103,3 +103,21 @@
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
   start();
 })();
+
+// コードブロックのコピーボタン。差分の行の +/- は ::before なのでコピーに入らない。消した行 (.del) は除く
+(() => {
+  for (const pre of document.querySelectorAll(".prose pre")) {
+    const host = pre.closest(".code") || pre;
+    const btn = Object.assign(document.createElement("button"), { type: "button", className: "copy", textContent: "copy" });
+    btn.setAttribute("aria-label", "コードをコピー");
+    btn.addEventListener("click", async () => {
+      const code = pre.querySelector("code");
+      const lines = code.querySelectorAll(".line");
+      const text = lines.length ? [...lines].filter((l) => !l.classList.contains("del")).map((l) => l.textContent).join("\n") : code.textContent;
+      try { await navigator.clipboard.writeText(text); btn.textContent = "copied"; } catch { btn.textContent = "failed"; }
+      btn.classList.add("done");
+      setTimeout(() => { btn.textContent = "copy"; btn.classList.remove("done"); }, 1600);
+    });
+    host.appendChild(btn);
+  }
+})();
