@@ -8,8 +8,10 @@
 - 共通のスタイルと背景は mozumasu.com (`mozumasu/mozumasu.com`) の `brand.css` / `water.js` / アイコンを URL で読む。
   このリポジトリにコピーしない。共通部分を直すときは mozumasu.com 側で直す
 - ブログ固有のスタイルは `src/styles/blog.css` だけに置く
-- 記事本文は `.glass` に載せない。水面の上だと読みにくいので濃い板 (`.prose`) にしている。
-  `.prose` などに `filter` / `backdrop-filter` / `mask` を足すと water.js の上で四角い影が出る
+- 記事ページは「潜る」構成にしている。タイトルまでは水面の上に置き、本文の手前で深い青 (`--abyss`) に溶かして、
+  本文は動くもののない無地の上で読ませる。背景が動くと読むときに気が散るため。`Base.astro` の `dive` と `blog.css` の `html.dive` / `.abyss` で作る
+- 本文側に `filter` / `backdrop-filter` / `mask` を足さない。water.js の上で四角い影が出る
+- 記事ページの右の水深計 (brand.css の `.depth`) は、本文をどこまで読んだかを 0〜30 m で示す
 - `.glass` 要素を JS で後から足したら `document.dispatchEvent(new Event("glasschange"))` で water.js に知らせる
 - `/posts.json` は mozumasu.com のトップページが読む想定。形を変えるときは mozumasu.com 側も直す
 

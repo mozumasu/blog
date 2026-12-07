@@ -8,16 +8,18 @@ interface Props {
   title?: string;
   description?: string;
   ogType?: "website" | "article";
+  /** 記事ページ用。水面はページの上だけに見せ、下は深い青の無地にする (src/styles/blog.css の html.dive) */
+  dive?: boolean;
 }
 
 const BRAND = "https://mozumasu.com";
 const SITE_NAME = "Blog by mozumasu";
-const { title, description = "mozumasu のブログ", ogType = "website" } = Astro.props;
+const { title, description = "mozumasu のブログ", ogType = "website", dive = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class:list={{ dive }}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
