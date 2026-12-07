@@ -46,6 +46,15 @@ controller: eks.amazonaws.com/alb # [!code ++]
 ```
 ````
 
+X のポストは、次の形で本文に書くと、カードの形で表示される（X のスクリプトは、この要素がある記事でだけ読み込む）。
+
+```html
+<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true">
+<p>ポストの本文</p>
+<a href="https://twitter.com/<アカウント>/status/<ID>">@<アカウント> の投稿</a>
+</blockquote>
+```
+
 ## 出力するもの
 
 | パス | 内容 |

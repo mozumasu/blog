@@ -77,6 +77,9 @@ nav.top a[aria-current="page"] { text-decoration-color: var(--glow); }
 .prose th { color: var(--glow); font-family: var(--font-m); font-size: 0.8em; letter-spacing: 0.12em; font-weight: 400; }
 .prose :not(pre) > code { padding: 0.15em 0.4em; border-radius: 6px; background: rgba(127,227,245,0.12); font-family: var(--font-m); font-size: 0.84em; }
 
+/* X の埋め込み (src/scripts/post.ts)。カードになったら真ん中に置く */
+.prose .twitter-tweet-rendered { margin-left: auto !important; margin-right: auto !important; }
+
 /* ---- コードブロック (Shiki。transformer は astro.config.mjs) ---- */
 /* Shiki が style に書くテーマの背景色を、水槽になじむ色で上書きする */
 .prose pre { position: relative; padding: 18px 20px; border-radius: 14px; background: rgba(2,12,22,0.85) !important; box-shadow: inset 0 0 0 1px var(--tank-line);
