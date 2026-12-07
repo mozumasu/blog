@@ -86,7 +86,7 @@
 
         <h3>AWS Load Balancer Controller</h3>
         <p>Ingress と Service の <code>type: LoadBalancer</code> は、Auto Mode の組み込みのコントローラーが扱います。<code>IngressClass</code> の <code>controller</code> を <code>eks.amazonaws.com/alb</code> に変える必要があり、ここで一度ロードバランサーが作り直されました。</p>
-        <div class="code"><div class="code-head"><span>ingressclass.yaml</span><span class="lang">diff</span></div><pre><code><span class="line">apiVersion: networking.k8s.io/v1</span>
+        <div class="code"><div class="code-head"><span>ingressclass.yaml</span></div><pre><code><span class="line">apiVersion: networking.k8s.io/v1</span>
 <span class="line">kind: IngressClass</span>
 <span class="line">metadata:</span>
 <span class="line">  name: alb</span>
