@@ -102,7 +102,7 @@ nav.top a[aria-current="page"] { text-decoration-color: var(--glow); }
 .prose pre { scrollbar-color: rgba(127,227,245,0.3) transparent; scrollbar-width: thin; }
 /* code を grid にすると、行の間の改行 (空白だけのテキスト) が描かれず、.line を 1 行ずつのブロックにできる。
    幅は内容に合わせて広げ、横にスクロールしてもハイライトの帯が右端まで続くようにする */
-.prose pre code { display: grid; width: max-content; min-width: calc(100% + 40px); margin: 0 -20px; }
+.prose pre code:has(.line) { display: grid; width: max-content; min-width: calc(100% + 40px); margin: 0 -20px; }
 .prose pre .line { padding: 0 20px; }
 .prose pre .line.hl { background: rgba(127,227,245,0.10); box-shadow: inset 3px 0 0 var(--glow); }
 .prose pre .line.add { background: rgba(120,220,140,0.12); box-shadow: inset 3px 0 0 #78dc8c; }
