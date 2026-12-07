@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import PostCards from "../components/PostCards.astro";
+import { getPosts } from "../lib/posts";
+
+const posts = await getPosts();
+---
+<Base>
+  <main class="section">
+    <div class="head"><h1>Blog</h1><small>記事 · {posts.length} 件 &nbsp;·&nbsp; <a href="https://zenn.dev/mozumasu">Zenn の記事 →</a></small></div>
+    {posts.length > 0 ? <PostCards posts={posts} /> : <p class="empty">まだ記事がありません。</p>}
+  </main>
+</Base>

@@ -1,0 +1,4 @@
+# mozumasu.com のトップページが記事一覧を読む
+/posts.json
+  Access-Control-Allow-Origin: https://mozumasu.com
+  Cache-Control: public, max-age=300

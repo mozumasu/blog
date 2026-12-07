@@ -1,0 +1,70 @@
+---
+// mozumasu.com / talks.mozumasu.com と同じ枠。
+// スタイル (brand.css) と背景 (water.js) は https://mozumasu.com/ から直接読む。
+// 読めなくても brand.css 無しの素の HTML として成立する構造にしておく。
+import "../styles/blog.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: "website" | "article";
+}
+
+const BRAND = "https://mozumasu.com";
+const SITE_NAME = "Blog by mozumasu";
+const { title, description = "mozumasu のブログ", ogType = "website" } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#2f9aa6" />
+  <link rel="icon" href={`${BRAND}/favicon.ico`} sizes="32x32" />
+  <link rel="apple-touch-icon" href={`${BRAND}/apple-touch-icon.png`} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={title ?? SITE_NAME} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:image" content={`${BRAND}/og.png?v=2`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@mozumasu" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href={`${BRAND}/brand.css`} />
+</head>
+<body>
+  <canvas id="water" class="bg" aria-hidden="true"></canvas>
+  <div class="scrim bg" aria-hidden="true"></div>
+
+  <div class="page">
+    <header>
+      <a class="brand" href={`${BRAND}/`}><img src={`${BRAND}/icon-64.png`} alt="" width="28" height="28" /><span>mozumasu</span></a>
+      <nav class="top" aria-label="sites">
+        <a href="https://talks.mozumasu.com/">Talks</a><span aria-hidden="true">/</span>
+        <a href="/" aria-current="page">Blog</a><span aria-hidden="true">/</span>
+        <a href="https://x.com/mozumasu" rel="me">X</a><span aria-hidden="true">/</span>
+        <a href="https://github.com/mozumasu" rel="me">GitHub</a>
+      </nav>
+    </header>
+
+    <slot />
+
+    <footer>
+      <div>© 2026 mozumasu</div>
+      <div><a href={`${BRAND}/`}>mozumasu.com</a> · <a href="/rss.xml">RSS</a> · blog.mozumasu.com</div>
+    </footer>
+  </div>
+
+  <div class="grain bg" aria-hidden="true"><svg><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg></div>
+  <script is:inline src={`${BRAND}/water.js`} defer></script>
+</body>
+</html>

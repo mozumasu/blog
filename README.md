@@ -1,0 +1,49 @@
+# blog.mozumasu.com
+
+<https://blog.mozumasu.com/> のブログ。[Astro](https://astro.build/) で Markdown から静的な HTML を作り、Cloudflare Workers の static assets で配信する。
+
+見た目は [mozumasu.com](https://mozumasu.com/) と揃えていて、`brand.css`、`water.js`、アイコンは mozumasu.com から直接読む（talks.mozumasu.com と同じ形）。
+
+## 開発
+
+Node.js と pnpm は `flake.nix` の devShell で入る。
+
+```sh
+nix develop
+pnpm install
+pnpm dev      # http://localhost:4321/ (draft の記事も見える)
+pnpm build    # dist/ に出力 (draft は出さない)
+pnpm check    # 型チェック
+pnpm preview  # dist/ を wrangler dev で配信 (_headers と 404 を本番と同じ挙動で確かめる)
+```
+
+## 記事を書く
+
+`src/content/posts/<slug>.md` を作ると `/posts/<slug>/` になる。front matter のスキーマは `src/content.config.ts`。
+
+```md
+---
+title: 記事のタイトル
+description: 一覧や OGP に出る説明
+date: 2026-12-07
+updated: 2026-12-08   # 任意
+tags: [neovim, cli]   # 任意。/tags/<tag>/ ができる
+emoji: 🌊             # 任意。カードのサムネイル
+draft: true           # 任意。true なら本番に出さない
+---
+```
+
+## 出力するもの
+
+| パス | 内容 |
+| --- | --- |
+| `/` | 記事一覧 |
+| `/posts/<slug>/` | 記事 |
+| `/tags/<tag>/` | タグごとの一覧 |
+| `/rss.xml` | RSS |
+| `/sitemap-index.xml` | サイトマップ |
+| `/posts.json` | mozumasu.com のトップページ (Recent) 用の記事一覧。`activities.json` と同じ形。CORS は `public/_headers` で mozumasu.com だけ許可 |
+
+## デプロイ
+
+main への push で GitHub Actions が `pnpm build` と `wrangler deploy` を実行する。リポジトリの secrets に `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` が要る（mozumasu.com と同じもの）。
