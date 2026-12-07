@@ -117,3 +117,32 @@ nav.top a[aria-current="page"] { text-decoration-color: var(--glow); }
 .copy:hover { color: var(--glow); }
 .copy.done { color: #021018; background: var(--glow); }
 @media (hover: none) { .copy { opacity: 1; } }
+
+/* ---- 目次: 本文の右に固定。h2 だけを出し、読んでいる節とカーソルを乗せた節だけ h3 を開く ---- */
+.toc { position: fixed; top: 120px; left: calc(50% + 380px + 56px); width: 240px; max-height: calc(100vh - 200px); overflow-y: auto; z-index: 2;
+  font-family: var(--font-j); font-size: 13px; line-height: 1.5; scrollbar-width: none; opacity: 0; transform: translateY(6px); transition: opacity 0.4s, transform 0.4s; }
+.toc.shown { opacity: 1; transform: none; }
+.toc-title { margin-bottom: 14px; font-family: var(--font-m); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--glow); }
+.toc ol { list-style: none; }
+/* 左の縦線: 読んだところまで光る */
+.toc > ol { position: relative; padding-left: 16px; }
+.toc > ol::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: var(--tank-line); }
+.toc > ol::after { content: ""; position: absolute; left: 0; top: 4px; width: 1px; height: var(--read, 0%); max-height: calc(100% - 8px);
+  background: var(--glow); box-shadow: 0 0 8px var(--glow); transition: height 0.2s linear; }
+.toc li + li { margin-top: 2px; }
+.toc a { position: relative; display: block; padding: 5px 0; color: var(--tank-mute); transition: color 0.2s; }
+.toc a:hover { color: #fff; }
+.toc a.active { color: #fff; }
+/* 読んでいる見出しの印: 縦線の上の光る点 */
+.toc > ol > li > a.active::before, .toc-sub a.active::before { content: ""; position: absolute; left: -19.5px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%;
+  background: var(--glow); box-shadow: 0 0 10px var(--glow); }
+/* h3 の段: 普段は閉じ、読んでいる節 (.open) とカーソルを乗せた節で開く */
+.toc-sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
+.toc-sub > ol { overflow: hidden; min-height: 0; padding-left: 12px; font-size: 12px; }
+.toc li.open > .toc-sub, .toc li:hover > .toc-sub, .toc li:focus-within > .toc-sub { grid-template-rows: 1fr; }
+.toc-sub a { padding: 3px 0; }
+.toc-sub a.active::before { left: -30px; width: 5px; height: 5px; margin-top: -2.5px; }
+/* 本文の幅 760px + 目次が入らない画面では出さない */
+@media (max-width: 1340px) { .toc { display: none; } }
+@media (prefers-reduced-motion: reduce) { .toc, .toc-sub, .toc > ol::after { transition: none; } }
+html { scroll-behavior: smooth; } .prose h2, .prose h3 { scroll-margin-top: 80px; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

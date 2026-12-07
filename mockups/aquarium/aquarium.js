@@ -121,3 +121,64 @@
     host.appendChild(btn);
   }
 })();
+
+// 目次: .prose の h2 / h3 から作る。読んでいる見出しに .active、その h2 の項目に .open を付ける
+(() => {
+  const prose = document.querySelector(".prose");
+  if (!prose) return;
+  const heads = [...prose.querySelectorAll("h2, h3")];
+  if (heads.filter((h) => h.tagName === "H2").length < 2) return;
+  heads.forEach((h, i) => { if (!h.id) h.id = `s-${i + 1}`; });
+
+  const nav = document.createElement("nav");
+  nav.className = "toc";
+  nav.setAttribute("aria-label", "目次");
+  nav.innerHTML = '<div class="toc-title">Contents</div>';
+  const root = document.createElement("ol");
+  const links = new Map(); // 見出し -> { a, li (h2 の li) }
+  let h2li = null;
+  for (const h of heads) {
+    const a = Object.assign(document.createElement("a"), { href: `#${h.id}`, textContent: h.textContent });
+    const li = document.createElement("li");
+    li.appendChild(a);
+    if (h.tagName === "H2" || !h2li) {
+      root.appendChild(li);
+      h2li = li;
+    } else {
+      let sub = h2li.querySelector(".toc-sub ol");
+      if (!sub) {
+        const wrap = Object.assign(document.createElement("div"), { className: "toc-sub" });
+        sub = document.createElement("ol");
+        wrap.appendChild(sub);
+        h2li.appendChild(wrap);
+      }
+      sub.appendChild(li);
+    }
+    links.set(h, { a, top: h2li });
+  }
+  nav.appendChild(root);
+  document.body.appendChild(nav);
+
+  let current = null, queued = false;
+  const update = () => {
+    queued = false;
+    // 画面の上から 30% の線より上にある最後の見出しを「読んでいるところ」にする
+    const line = innerHeight * 0.3;
+    let active = null;
+    for (const h of heads) { if (h.getBoundingClientRect().top <= line) active = h; else break; }
+    nav.classList.toggle("shown", prose.getBoundingClientRect().top < innerHeight * 0.8);
+    const r = prose.getBoundingClientRect();
+    const read = Math.min(1, Math.max(0, (line - r.top) / r.height));
+    root.style.setProperty("--read", `${(read * 100).toFixed(1)}%`);
+    if (active === current) return;
+    current = active;
+    for (const [h, { a, top }] of links) {
+      a.classList.toggle("active", h === active);
+      if (h.tagName === "H2") top.classList.toggle("open", !!active && links.get(active).top === top);
+    }
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  update();
+})();
