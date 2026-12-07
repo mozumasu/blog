@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post mock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://mozumasu.com/brand.css">
+<link rel="stylesheet" href="aquarium.css">
+</head>
+<body data-depth>
+  <canvas id="tank" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="page">
+    <header>
+      <a class="brand" href="https://mozumasu.com/"><img src="https://mozumasu.com/icon-64.png" alt="" width="28" height="28"><span>mozumasu</span></a>
+      <nav class="top" aria-label="sites">
+        <a href="https://talks.mozumasu.com/">Talks</a><span aria-hidden="true">/</span>
+        <a href="index.html" aria-current="page">Blog</a><span aria-hidden="true">/</span>
+        <a href="https://x.com/mozumasu">X</a><span aria-hidden="true">/</span>
+        <a href="https://github.com/mozumasu">GitHub</a>
+      </nav>
+    </header>
+    <main>
+      <div class="exhibit">
+        <div class="no">EXHIBIT No.005</div>
+        <h1>Neovim の LSP 設定を 1 ファイルにまとめた</h1>
+        <div class="meta"><time>2026.11.20</time><span>約 6 分</span><a href="#">#neovim</a><a href="#">#lsp</a></div>
+        <div class="rule"></div>
+      </div>
+      <article class="prose">
+        <p>Neovim 0.11 から <code>vim.lsp.config</code> が入り、nvim-lspconfig を使わなくても LSP を設定できるようになりました。散らばっていた設定を 1 ファイルにまとめた手順を書きます。</p>
+        <h2>前の構成</h2>
+        <p>サーバーごとにファイルを分けていて、共通の <code>on_attach</code> をそれぞれから読んでいました。<a href="#">以前の記事</a>で書いた構成です。</p>
+        <ul><li>lua/lsp/lua_ls.lua</li><li>lua/lsp/ts_ls.lua</li><li>lua/lsp/terraformls.lua</li></ul>
+        <h2>まとめた設定</h2>
+<pre><code>vim.lsp.config("*", { root_markers = { ".git" } })
+vim.lsp.enable({ "lua_ls", "ts_ls", "terraformls" })</code></pre>
+        <p>共通の設定は <code>"*"</code> に書けば全サーバーに効きます。キーマップは <code>LspAttach</code> の autocmd で張ります。</p>
+        <blockquote>モック用のダミーの本文です。</blockquote>
+        <h2>おわりに</h2>
+        <p>設定のファイルが 4 つから 1 つになり、どのサーバーが有効かが一目で分かるようになりました。</p>
+        <p>これは本文の段落です。読み進めると背景がだんだん暗くなります。これは本文の段落です。読み進めると背景がだんだん暗くなります。これは本文の段落です。読み進めると背景がだんだん暗くなります。</p>
+        <p>これは本文の段落です。読み進めると背景がだんだん暗くなります。これは本文の段落です。読み進めると背景がだんだん暗くなります。</p>
+      </article>
+    </main>
+    <footer>
+      <div>© 2026 mozumasu</div>
+      <div><a href="https://mozumasu.com/">mozumasu.com</a> · RSS · blog.mozumasu.com</div>
+    </footer>
+  </div>
+  <script src="aquarium.js" defer></script>
+</body>
+</html>

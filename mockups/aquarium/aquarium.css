@@ -1,0 +1,71 @@
+/* 水族館のモック。brand.css (フォント、header / footer、.section の枠) の上に重ねる */
+:root { --tank-ink: #e6f7fb; --tank-mute: rgba(214,240,247,0.66); --tank-line: rgba(140,220,240,0.22); --glow: #7fe3f5; --dark: 0; }
+html { background: #020a14; }
+body { background: #020a14; color: var(--tank-ink); }
+canvas#tank { position: fixed; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 0; }
+/* 記事ページで読み進めると暗くなる幕 */
+.shade { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: #01060c; opacity: var(--dark); transition: opacity 0.4s linear; }
+.page { z-index: 1; }
+header, footer { text-shadow: 0 1px 12px rgba(0,0,0,0.6); }
+nav.top a[aria-current="page"] { text-decoration-color: var(--glow); }
+
+/* ---- 一覧: 展示室 ---- */
+.hall { padding: 40px 52px 120px; }
+.hall-head { max-width: 1120px; margin: 0 auto 40px; display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+.hall-head .kicker { font-size: 10px; letter-spacing: 0.32em; color: var(--glow); text-transform: uppercase; }
+.hall-head h1 { margin-top: 10px; font-family: var(--font-d); font-variation-settings: "wdth" 130; font-weight: 800; font-size: 44px; letter-spacing: 0.03em; text-transform: uppercase;
+  text-shadow: 0 0 30px rgba(127,227,245,0.35); }
+.hall-head p { margin-top: 10px; font-family: var(--font-j); font-size: 14px; color: var(--tank-mute); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.chip { padding: 6px 12px; border-radius: 999px; font-size: 10px; letter-spacing: 0.12em; color: var(--tank-mute);
+  border: 1px solid var(--tank-line); background: rgba(6,28,44,0.5); }
+.chip:hover, .chip.on { color: #021018; background: var(--glow); border-color: var(--glow); }
+
+.tanks { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+/* 水槽: 暗いガラスの箱。上端に照明の光、縁はほのかに光る */
+.tank { position: relative; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(14,60,84,0.55), rgba(4,20,34,0.7));
+  box-shadow: inset 0 1px 0 rgba(180,240,255,0.35), inset 0 0 0 1px var(--tank-line), 0 30px 60px -30px rgba(0,0,0,0.8);
+  transition: box-shadow 0.35s ease, transform 0.35s ease; }
+.tank:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(180,240,255,0.6), inset 0 0 0 1px rgba(127,227,245,0.5), 0 0 40px -8px rgba(127,227,245,0.35), 0 30px 60px -30px rgba(0,0,0,0.8); }
+.tank .window { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; font-size: 64px; overflow: hidden;
+  background: radial-gradient(80% 70% at 50% 0%, rgba(127,227,245,0.32), rgba(127,227,245,0) 70%), linear-gradient(180deg, #0c4660, #06243a); }
+.tank .window::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,0.10) 0 18%, rgba(255,255,255,0) 18% 100%); }
+.tank .window span { filter: drop-shadow(0 0 18px rgba(127,227,245,0.45)); transition: transform 0.6s ease; }
+.tank:hover .window span { transform: translateY(-4px) rotate(-3deg); }
+/* 展示のキャプション板 */
+.plate { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--tank-line); }
+.plate .no { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 0.2em; color: var(--glow); }
+.plate .no time { color: var(--tank-mute); letter-spacing: 0.14em; }
+.plate h3 { font-family: var(--font-j); font-weight: 500; font-size: 16px; line-height: 1.6; }
+.plate .tags { font-size: 10px; letter-spacing: 0.06em; color: var(--tank-mute); }
+
+/* ---- 記事 ---- */
+.exhibit { max-width: 760px; margin: 0 auto; padding: 72px 24px 40px; }
+.exhibit .no { font-size: 10px; letter-spacing: 0.32em; color: var(--glow); }
+.exhibit h1 { margin-top: 14px; font-family: var(--font-j); font-weight: 500; font-size: clamp(26px, 4vw, 38px); line-height: 1.55; text-shadow: 0 0 30px rgba(127,227,245,0.25); }
+.exhibit .meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 11px; letter-spacing: 0.12em; color: var(--tank-mute); }
+.exhibit .meta a { color: var(--glow); }
+.exhibit .rule { margin-top: 32px; height: 1px; background: linear-gradient(90deg, var(--glow), rgba(127,227,245,0)); opacity: 0.6; }
+
+.prose { max-width: 760px; margin: 0 auto; padding: 24px 24px 80px; font-family: var(--font-j); font-size: 16.5px; line-height: 2; color: rgba(230,247,251,0.9); }
+.prose > * + * { margin-top: 1.3em; }
+.prose h2 { margin-top: 2.6em; font-size: 1.4em; font-weight: 500; color: #fff; display: flex; align-items: center; gap: 12px; }
+.prose h2::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 12px var(--glow); flex: none; }
+.prose a { color: var(--glow); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(127,227,245,0.4); }
+.prose ul { padding-left: 1.4em; }
+.prose li::marker { color: var(--glow); }
+.prose :not(pre) > code { padding: 0.15em 0.4em; border-radius: 6px; background: rgba(127,227,245,0.12); font-family: var(--font-m); font-size: 0.84em; }
+.prose pre { padding: 18px 20px; border-radius: 14px; background: rgba(2,12,22,0.85); box-shadow: inset 0 0 0 1px var(--tank-line); font-family: var(--font-m); font-size: 13px; line-height: 1.7; overflow-x: auto; }
+.prose blockquote { padding: 0.2em 0 0.2em 1.1em; border-left: 2px solid var(--glow); color: var(--tank-mute); }
+
+@media (max-width: 640px) {
+  .hall { padding: 16px 16px 72px; }
+  .hall-head { flex-direction: column; align-items: flex-start; }
+  .hall-head h1 { font-size: 32px; }
+  .filters { justify-content: flex-start; }
+  .tanks { grid-template-columns: 1fr; gap: 14px; }
+  .exhibit { padding: 32px 20px 24px; }
+  .prose { padding: 16px 20px 64px; font-size: 15.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .tank, .tank .window span { transition: none; } }

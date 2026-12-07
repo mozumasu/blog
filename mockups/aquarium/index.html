@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog mock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://mozumasu.com/brand.css">
+<link rel="stylesheet" href="aquarium.css">
+</head>
+<body>
+  <canvas id="tank" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="page">
+    <header>
+      <a class="brand" href="https://mozumasu.com/"><img src="https://mozumasu.com/icon-64.png" alt="" width="28" height="28"><span>mozumasu</span></a>
+      <nav class="top" aria-label="sites">
+        <a href="https://talks.mozumasu.com/">Talks</a><span aria-hidden="true">/</span>
+        <a href="index.html" aria-current="page">Blog</a><span aria-hidden="true">/</span>
+        <a href="https://x.com/mozumasu">X</a><span aria-hidden="true">/</span>
+        <a href="https://github.com/mozumasu">GitHub</a>
+      </nav>
+    </header>
+    <main class="hall">
+      <div class="hall-head">
+        <div><div class="kicker">blog.mozumasu.com · 6 exhibits</div><h1>Blog</h1><p>CLI とキーボードの、深いところの話。</p></div>
+        <div class="filters"><a class="chip on" href="#">all</a><a class="chip" href="#">#neovim</a><a class="chip" href="#">#cli</a><a class="chip" href="#">#keyboard</a><a class="chip" href="#">#aws</a></div>
+      </div>
+      <div class="tanks">
+      <a class="tank" href="post.html"><div class="window"><span>🐙</span></div><div class="plate"><div class="no"><span>No.006</span><time>2026.12.07</time></div><h3>ブログをはじめました</h3><div class="tags">#astro #blog</div></div></a>
+      <a class="tank" href="post.html"><div class="window"><span>🪼</span></div><div class="plate"><div class="no"><span>No.005</span><time>2026.11.20</time></div><h3>Neovim の LSP 設定を 1 ファイルにまとめた</h3><div class="tags">#neovim</div></div></a>
+      <a class="tank" href="post.html"><div class="window"><span>🐡</span></div><div class="plate"><div class="no"><span>No.004</span><time>2026.10.02</time></div><h3>zmk で自作キーボードのレイヤーを組み直す</h3><div class="tags">#keyboard #zmk</div></div></a>
+      <a class="tank" href="post.html"><div class="window"><span>🦑</span></div><div class="plate"><div class="no"><span>No.003</span><time>2026.09.14</time></div><h3>EKS Auto Mode に移行して消えた設定たち</h3><div class="tags">#aws #eks</div></div></a>
+      <a class="tank" href="post.html"><div class="window"><span>🐠</span></div><div class="plate"><div class="no"><span>No.002</span><time>2026.08.30</time></div><h3>nb とzeno.zsh でターミナルからメモを書く</h3><div class="tags">#cli</div></div></a>
+      <a class="tank" href="post.html"><div class="window"><span>🐋</span></div><div class="plate"><div class="no"><span>No.001</span><time>2026.08.01</time></div><h3>ghost と portless で dev サーバーを並べる</h3><div class="tags">#cli</div></div></a>
+      </div>
+    </main>
+    <footer>
+      <div>© 2026 mozumasu</div>
+      <div><a href="https://mozumasu.com/">mozumasu.com</a> · RSS · blog.mozumasu.com</div>
+    </footer>
+  </div>
+  <script src="aquarium.js" defer></script>
+</body>
+</html>
