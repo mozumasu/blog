@@ -99,7 +99,7 @@ nav.top a[aria-current="page"] { text-decoration-color: var(--glow); }
 .prose .code-head .lang { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--glow); margin-right: 64px; }
 .prose .code-head + pre { margin-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
 .prose pre { position: relative; }
-.prose pre { scrollbar-color: rgba(127,227,245,0.3) transparent; scrollbar-width: thin; }
+.prose pre, .prose table { scrollbar-color: rgba(127,227,245,0.3) transparent; scrollbar-width: thin; }
 /* code を grid にすると、行の間の改行 (空白だけのテキスト) が描かれず、.line を 1 行ずつのブロックにできる。
    幅は内容に合わせて広げ、横にスクロールしてもハイライトの帯が右端まで続くようにする */
 .prose pre code:has(.line) { display: grid; width: max-content; min-width: calc(100% + 40px); margin: 0 -20px; }
