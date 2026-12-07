@@ -1,9 +1,12 @@
 ---
-// 記事の右に固定する目次。h2 だけを出し、h3 は親の h2 の下にたたんでおく (開くのは CSS と src/scripts/post.ts)
+// 記事の右に固定する目次。h2 だけを出し、h3 は親の h2 の下にたたんでおく (開くのは CSS と src/scripts/post.ts)。
+// 目次が本文の横に並ばない狭い画面では、右上の「目次」ボタンで開くパネルにする
 import type { MarkdownHeading } from "astro";
 
 interface Props {
   headings: MarkdownHeading[];
+  /** 記事の冒頭に置く、たためる目次 (目次が本文の横に並ばない狭い画面でだけ出す) */
+  inline?: boolean;
 }
 type Item = MarkdownHeading & { children: MarkdownHeading[] };
 const items: Item[] = [];
@@ -12,8 +15,23 @@ for (const h of Astro.props.headings) {
   else if (h.depth === 3 && items.length > 0) items.at(-1)!.children.push(h);
 }
 ---
-{items.length >= 2 && (
-  <nav class="toc" aria-label="目次">
+{items.length >= 2 && Astro.props.inline && (
+  <details class="toc-inline">
+    <summary>目次</summary>
+    <ol>
+      {items.map((h) => (
+        <li>
+          <a href={`#${h.slug}`}>{h.text}</a>
+          {h.children.length > 0 && <ol>{h.children.map((c) => <li><a href={`#${c.slug}`}>{c.text}</a></li>)}</ol>}
+        </li>
+      ))}
+    </ol>
+  </details>
+)}
+{items.length >= 2 && !Astro.props.inline && (
+  <>
+  <button class="toc-toggle" type="button" aria-controls="toc" aria-expanded="false">目次</button>
+  <nav class="toc" id="toc" aria-label="目次">
     <div class="toc-title">Contents</div>
     <ol>
       {items.map((h) => (
@@ -28,4 +46,5 @@ for (const h of Astro.props.headings) {
       ))}
     </ol>
   </nav>
+  </>
 )}

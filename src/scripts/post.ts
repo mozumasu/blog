@@ -30,6 +30,8 @@ const toc = document.querySelector<HTMLElement>(".toc");
 const prose = document.querySelector<HTMLElement>(".prose");
 if (toc && prose) {
   const root = toc.querySelector<HTMLElement>(":scope > ol")!;
+  const toggle = document.querySelector<HTMLButtonElement>(".toc-toggle");
+  const inline = document.querySelector<HTMLElement>(".toc-inline");
   const items = [...toc.querySelectorAll<HTMLAnchorElement>("a[href^='#']")]
     .map((a) => ({ a, h: document.getElementById(decodeURIComponent(a.hash.slice(1))), top: a.closest<HTMLElement>(".toc > ol > li") }))
     .filter((x): x is { a: HTMLAnchorElement; h: HTMLElement; top: HTMLElement } => !!x.h && !!x.top);
@@ -46,6 +48,8 @@ if (toc && prose) {
     }
     const r = prose.getBoundingClientRect();
     toc.classList.toggle("shown", r.top < innerHeight * 0.8);
+    // ボタンは、冒頭の目次が画面の上に消えてから出す (ページの先頭ではヘッダーと重なるため)
+    if (toggle) toggle.classList.toggle("shown", (inline?.getBoundingClientRect().bottom ?? r.top) < 0);
     root.style.setProperty("--read", `${(Math.min(1, Math.max(0, (line - r.top) / r.height)) * 100).toFixed(1)}%`);
     if (active === current) return;
     current = active;
@@ -58,4 +62,21 @@ if (toc && prose) {
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
   update();
+}
+
+// 狭い画面: 「目次」ボタンでパネルを開く。項目を押したとき、パネルの外を押したとき、Esc で閉じる
+const toggle = document.querySelector<HTMLButtonElement>(".toc-toggle");
+if (toc && toggle) {
+  const setOpen = (open: boolean) => {
+    toc.classList.toggle("panel-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  toggle.addEventListener("click", () => setOpen(!toc.classList.contains("panel-open")));
+  toc.addEventListener("click", (e) => { if ((e.target as Element).closest("a")) setOpen(false); });
+  document.addEventListener("click", (e) => {
+    if (!toc.contains(e.target as Node) && !toggle.contains(e.target as Node)) setOpen(false);
+  });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && toc.classList.contains("panel-open")) { setOpen(false); toggle.focus(); }
+  });
 }
