@@ -146,3 +146,21 @@ nav.top a[aria-current="page"] { text-decoration-color: var(--glow); }
 @media (max-width: 1340px) { .toc { display: none; } }
 @media (prefers-reduced-motion: reduce) { .toc, .toc-sub, .toc > ol::after { transition: none; } }
 html { scroll-behavior: smooth; } .prose h2, .prose h3 { scroll-margin-top: 80px; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---- 一覧: アイコンなしのリスト案 (index-simple.html) ---- */
+.logs { max-width: 760px; margin: 0 auto; list-style: none; padding: 0; border-top: 1px solid var(--tank-line); }
+.logs li { border-bottom: 1px solid var(--tank-line); }
+.log { display: grid; grid-template-columns: 96px 1fr; gap: 20px; padding: 22px 8px; position: relative; transition: background 0.3s ease; }
+.log::before { content: ""; position: absolute; left: 0; top: 22px; bottom: 22px; width: 2px; background: var(--glow); box-shadow: 0 0 10px var(--glow); opacity: 0; transition: opacity 0.3s ease; }
+.log:hover { background: linear-gradient(90deg, rgba(127,227,245,0.08), rgba(127,227,245,0)); }
+.log:hover::before { opacity: 1; }
+.log time { padding-top: 5px; font-size: 11px; letter-spacing: 0.12em; color: var(--glow); }
+.log h3 { font-family: var(--font-j); font-weight: 500; font-size: 17px; line-height: 1.6; color: #fff; }
+.log p { margin-top: 6px; font-family: var(--font-j); font-size: 13.5px; line-height: 1.8; color: var(--tank-mute); }
+.log .tags { margin-top: 8px; font-size: 10px; letter-spacing: 0.06em; color: var(--tank-mute); }
+@media (max-width: 640px) {
+  .log { grid-template-columns: 1fr; gap: 6px; padding: 18px 4px 18px 12px; }
+  .log time { padding-top: 0; }
+}
+.hall:has(.logs) .hall-head { max-width: 760px; flex-direction: column; align-items: flex-start; }
+.hall:has(.logs) .filters { justify-content: flex-start; }
