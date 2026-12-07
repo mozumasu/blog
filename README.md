@@ -2,7 +2,7 @@
 
 <https://blog.mozumasu.com/> のブログ。[Astro](https://astro.build/) で Markdown から静的な HTML を作り、Cloudflare Workers の static assets で配信する。
 
-見た目は [mozumasu.com](https://mozumasu.com/) と揃えていて、`brand.css`、`water.js`、アイコンは mozumasu.com から直接読む（talks.mozumasu.com と同じ形）。
+ヘッダーとフッターは [mozumasu.com](https://mozumasu.com/) と揃えていて、`brand.css` とアイコンは mozumasu.com から直接読む（talks.mozumasu.com と同じ形）。背景はブログ専用の夜の水族館で、`src/scripts/tank.ts` で描く。
 
 ## 開発
 
@@ -24,14 +24,27 @@ pnpm preview  # dist/ を wrangler dev で配信 (_headers と 404 を本番と�
 ```md
 ---
 title: 記事のタイトル
-description: 一覧や OGP に出る説明
+description: 記事一覧と OGP に出る概要
 date: 2026-12-07
 updated: 2026-12-08   # 任意
 tags: [neovim, cli]   # 任意。/tags/<tag>/ ができる
-emoji: 🌊             # 任意。カードのサムネイル
+emoji: 🌊             # 任意。ブログには出さず、/posts.json にだけ入る
 draft: true           # 任意。true なら本番に出さない
 ---
 ```
+
+コードブロックには、次の書き方でファイル名、行のハイライト、差分を付けられる。
+
+````md
+```hcl title="eks.tf" {3-7}
+...
+```
+
+```yaml
+controller: ingress.k8s.aws/alb # [!code --]
+controller: eks.amazonaws.com/alb # [!code ++]
+```
+````
 
 ## 出力するもの
 

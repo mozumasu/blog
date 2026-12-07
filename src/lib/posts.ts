@@ -17,3 +17,6 @@ export const formatDate = (d: Date) =>
 
 /** <time datetime> 用の 2026-12-07 */
 export const isoDate = (d: Date) => formatDate(d).replaceAll(".", "-");
+
+/** 読むのにかかる分数の目安。空白を除いた本文 (Markdown のまま) を 1 分 500 字で数える */
+export const readingMinutes = (post: Post) => Math.max(1, Math.round((post.body ?? "").replace(/\s/g, "").length / 500));

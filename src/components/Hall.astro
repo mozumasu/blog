@@ -1,0 +1,49 @@
+---
+// 記事一覧の画面 (トップとタグのページ)。見出し、タグの絞り込み、1 記事 1 行のリスト
+import { formatDate, getPosts, isoDate, postUrl, tagUrl, type Post } from "../lib/posts";
+
+interface Props {
+  title: string;
+  lead?: string;
+  posts: Post[];
+  /** タグのページなら、そのタグ。絞り込みの「all」の代わりに選ばれた状態にする */
+  tag?: string;
+}
+const { title, lead, posts, tag } = Astro.props;
+
+// 絞り込みに出すタグ: 全記事で多い順
+const counts = new Map<string, number>();
+for (const p of await getPosts()) for (const t of p.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
+const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([t]) => t);
+---
+<main class="hall">
+  <div class="hall-head">
+    <div class="kicker">blog.mozumasu.com · {posts.length} posts</div>
+    <h1>{title}</h1>
+    {lead && <p set:html={lead} />}
+    {tags.length > 0 && (
+      <nav class="filters" aria-label="タグ">
+        <a class:list={["chip", { on: !tag }]} href="/">all</a>
+        {tags.map((t) => <a class:list={["chip", { on: t === tag }]} href={tagUrl(t)}>#{t}</a>)}
+      </nav>
+    )}
+  </div>
+  {posts.length > 0 ? (
+    <ol class="logs">
+      {posts.map((post) => (
+        <li>
+          <a class="log" href={postUrl(post)}>
+            <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+            <div>
+              <h3>{post.data.title}{post.data.draft && <span class="draft">draft</span>}</h3>
+              <p>{post.data.description}</p>
+              {post.data.tags.length > 0 && <div class="tags">{post.data.tags.map((t) => `#${t}`).join(" ")}</div>}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <p class="empty">まだ記事がありません。</p>
+  )}
+</main>

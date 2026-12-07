@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import PostCards from "../../components/PostCards.astro";
+import Hall from "../../components/Hall.astro";
 import { getPosts, type Post } from "../../lib/posts";
 
 export async function getStaticPaths() {
@@ -15,8 +15,5 @@ export async function getStaticPaths() {
 const { tag, posts } = Astro.props as { tag: string; posts: Post[] };
 ---
 <Base title={`#${tag}`} description={`#${tag} の記事`}>
-  <main class="section">
-    <div class="head"><h1>#{tag}</h1><small>{posts.length} 件 &nbsp;·&nbsp; <a href="/">すべての記事 →</a></small></div>
-    <PostCards posts={posts} />
-  </main>
+  <Hall title={`#${tag}`} posts={posts} tag={tag} />
 </Base>

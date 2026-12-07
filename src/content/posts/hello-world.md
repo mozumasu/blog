@@ -13,7 +13,7 @@ blog.mozumasu.com を作りました。これまで記事は [Zenn](https://zenn
 
 - [Astro](https://astro.build/) で Markdown から静的な HTML を作る
 - Cloudflare Workers の static assets で配信する
-- 見た目は [mozumasu.com](https://mozumasu.com/) の `brand.css` と `water.js` を読んで揃える
+- ヘッダーとフッターは [mozumasu.com](https://mozumasu.com/) の `brand.css` を読んで揃え、背景はブログ専用の夜の水槽を描く
 
 ```sh
 pnpm dev    # http://localhost:4321/

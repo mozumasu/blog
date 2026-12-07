@@ -1,0 +1,61 @@
+// 記事ページの動き: コードブロックのコピーと、目次の「読んでいるところ」の表示
+
+// コードブロックのコピーボタン。差分の +/- は ::before なのでコピーに入らない。消した行 (.diff.remove) は除く
+for (const pre of document.querySelectorAll<HTMLElement>(".prose pre")) {
+  const host = pre.closest<HTMLElement>(".code") ?? pre;
+  const btn = Object.assign(document.createElement("button"), { type: "button", className: "copy", textContent: "copy" });
+  btn.setAttribute("aria-label", "コードをコピー");
+  btn.addEventListener("click", async () => {
+    const code = pre.querySelector("code");
+    if (!code) return;
+    const lines = [...code.querySelectorAll(".line")];
+    const text = lines.length
+      ? lines.filter((l) => !l.classList.contains("remove")).map((l) => l.textContent).join("\n")
+      : (code.textContent ?? "");
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "copied";
+    } catch {
+      btn.textContent = "failed";
+    }
+    btn.classList.add("done");
+    setTimeout(() => { btn.textContent = "copy"; btn.classList.remove("done"); }, 1600);
+  });
+  host.appendChild(btn);
+}
+
+// 目次 (Toc.astro が出す)。画面の上から 30% の線を越えた最後の見出しを「読んでいるところ」にし、
+// その項目に .active、属する h2 の項目に .open を付ける。縦線は --read の割合まで光らせる
+const toc = document.querySelector<HTMLElement>(".toc");
+const prose = document.querySelector<HTMLElement>(".prose");
+if (toc && prose) {
+  const root = toc.querySelector<HTMLElement>(":scope > ol")!;
+  const items = [...toc.querySelectorAll<HTMLAnchorElement>("a[href^='#']")]
+    .map((a) => ({ a, h: document.getElementById(decodeURIComponent(a.hash.slice(1))), top: a.closest<HTMLElement>(".toc > ol > li") }))
+    .filter((x): x is { a: HTMLAnchorElement; h: HTMLElement; top: HTMLElement } => !!x.h && !!x.top);
+
+  let current: (typeof items)[number] | null | undefined;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const line = innerHeight * 0.3;
+    let active: (typeof items)[number] | null = null;
+    for (const it of items) {
+      if (it.h.getBoundingClientRect().top <= line) active = it;
+      else break;
+    }
+    const r = prose.getBoundingClientRect();
+    toc.classList.toggle("shown", r.top < innerHeight * 0.8);
+    root.style.setProperty("--read", `${(Math.min(1, Math.max(0, (line - r.top) / r.height)) * 100).toFixed(1)}%`);
+    if (active === current) return;
+    current = active;
+    for (const it of items) {
+      it.a.classList.toggle("active", it === active);
+      it.top.classList.toggle("open", it.top === active?.top);
+    }
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  update();
+}

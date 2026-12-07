@@ -5,14 +5,17 @@
 
 ## 構成の要点
 
-- 共通のスタイルと背景は mozumasu.com (`mozumasu/mozumasu.com`) の `brand.css` / `water.js` / アイコンを URL で読む。
+- フォント、ヘッダー、フッターは mozumasu.com (`mozumasu/mozumasu.com`) の `brand.css` とアイコンを URL で読む。
   このリポジトリにコピーしない。共通部分を直すときは mozumasu.com 側で直す
+- 背景は mozumasu.com の `water.js` を使わず、ブログ専用の夜の水族館を `src/scripts/tank.ts` で描く。
+  水面が動くと本文を読むときに気が散るため、光の筋とマリンスノーだけを遅く小さく動かしている
 - ブログ固有のスタイルは `src/styles/blog.css` だけに置く
-- 記事ページは「潜る」構成にしている。タイトルまでは水面の上に置き、本文の手前で深い青 (`--abyss`) に溶かして、
-  本文は動くもののない無地の上で読ませる。背景が動くと読むときに気が散るため。`Base.astro` の `dive` と `blog.css` の `html.dive` / `.abyss` で作る
-- 本文側に `filter` / `backdrop-filter` / `mask` を足さない。water.js の上で四角い影が出る
-- 記事ページの右の水深計 (brand.css の `.depth`) は、本文をどこまで読んだかを 0〜30 m で示す
-- `.glass` 要素を JS で後から足したら `document.dispatchEvent(new Event("glasschange"))` で water.js に知らせる
+- 記事ページは `Base.astro` に `depth` を渡し、読み進めるほど背景を暗くする (`.shade` の `--dark`)
+- コードブロックは Shiki の transformer (`astro.config.mjs`) で飾る。`title="a.ts"` でファイル名の帯、
+  `{3-7}` と `// [!code highlight]` で行のハイライト、`// [!code ++]` と `// [!code --]` で差分になる。
+  `wrap` を有効にするとハイライトの帯が右端まで届かなくなるので、横スクロールのままにする
+- コピーボタンと、目次の「読んでいるところ」の表示は `src/scripts/post.ts`。目次の項目は `Toc.astro` が `render()` の `headings` から作る。
+  目次は h2 だけを出し、読んでいる節とカーソルを乗せた節で h3 を開く。画面幅 1340px 以下では出さない
 - `/posts.json` は mozumasu.com のトップページが読む想定。形を変えるときは mozumasu.com 側も直す
 
 ## ローカル確認
@@ -21,7 +24,7 @@
 - `astro dev` はエージェントの環境を検出すると、自動でバックグラウンドで動く。ghost で動かすときは、次のように `--ignore-lock` を付けてフォアグラウンドで動かす。
   `ghost run -- nix develop -c portless blog sh -c 'exec ./node_modules/.bin/astro dev --ignore-lock --port "$PORT" --host 127.0.0.1'`
   → <https://blog.localhost:1355/>
-- `?t=<秒>` を付けると水面が固定フレームになる (water.js の機能)
+- `?t=<秒>` を付けると背景が固定フレームになる (`tank.ts` の機能)
 - `astro check` は TypeScript 7 に未対応なので typescript は 6 に留めている
 
 ## 変更のたびに確認すること
