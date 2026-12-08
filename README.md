@@ -55,12 +55,26 @@ X のポストは、次の形で本文に書くと、カードの形で表示さ
 </blockquote>
 ```
 
+参照や画像の出典は、本文の文に括弧で入れず、次の段落に `<small>` で書く。`<small>` だけの段落は、直前の文の下に小さく薄く表示される。
+
+```markdown
+<small>参照: [リンクの名前](https://example.com/)</small>
+```
+
+目立たせたい一言は、GitHub と同じ書き方の callout にする。種類は `NOTE`、`TIP`、`IMPORTANT`、`WARNING`、`CAUTION` で、種類ごとに色が変わる。箱の上の名前は英語の小文字で出す（`NOTE` だけは memo）。見出しの要らないお知らせの一文などには、独自の種類の `INFO` を使う。`astro.config.mjs` の `callout` が、枠の付いた箱にする。
+
+```markdown
+> [!NOTE]
+> Chrome を Arc に寄せるのは無理そう。
+```
+
 ## 出力するもの
 
 | パス | 内容 |
 | --- | --- |
 | `/` | 記事一覧 |
 | `/posts/<slug>/` | 記事 |
+| `/og/<slug>.png` | 記事ごとの OGP 画像 (1200x630)。`src/lib/og.ts` が、水槽の背景にタイトルと日付とタグを重ねて作る |
 | `/tags/<tag>/` | タグごとの一覧 |
 | `/rss.xml` | RSS |
 | `/sitemap-index.xml` | サイトマップ |

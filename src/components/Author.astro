@@ -1,0 +1,21 @@
+---
+// 書いた人のプロフィール。PC 幅では右の目次の下 (Toc.astro)、目次が本文の横に並ばない画面や目次のない記事では本文の下に出す
+interface Props {
+  /** "toc": 目次の下に置く小さい形 / "end": 本文の下に置くカードの形 */
+  variant: "toc" | "end";
+}
+const { variant } = Astro.props;
+---
+<div class:list={["author", `author-${variant}`]}>
+  <img src="https://mozumasu.com/icon-64.png" alt="" width="40" height="40" loading="lazy" />
+  <div>
+    <a class="author-name" href="https://mozumasu.com/">mozumasu</a>
+    <p class="author-bio">SRE エンジニア</p>
+    <p class="author-links">
+      <a href="https://x.com/mozumasu" rel="me">X</a>
+      <a href="https://github.com/mozumasu" rel="me">GitHub</a>
+      <a href="https://zenn.dev/mozumasu" rel="me">Zenn</a>
+      <a href="https://note.com/mozumasu" rel="me">note</a>
+    </p>
+  </div>
+</div>

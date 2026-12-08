@@ -62,6 +62,11 @@ if (toc && prose) {
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
   update();
+  // 幅が 1340px をまたぐと、PC の目次とパネルで見た目が入れ替わる。そのときにアニメーションで一瞬開いて見えないよう、1 フレームだけ止める
+  matchMedia("(max-width: 1340px)").addEventListener("change", () => {
+    toc.classList.add("no-anim");
+    requestAnimationFrame(() => requestAnimationFrame(() => toc.classList.remove("no-anim")));
+  });
 }
 
 // 狭い画面: 「目次」ボタンでパネルを開く。項目を押したとき、パネルの外を押したとき、Esc で閉じる
@@ -82,8 +87,14 @@ if (toc && toggle) {
 }
 
 // X の埋め込み: 本文に <blockquote class="twitter-tweet"> があるときだけ、X のスクリプトを読み込んでカードにする。
-// 読み込めなくても、引用とリンクとして読める
-if (document.querySelector(".prose blockquote.twitter-tweet")) {
+// 読み込めなくても、引用とリンクとして読める。カードの上下の余白を付けるため、先に .embed で包む (blog.css)
+const tweets = document.querySelectorAll<HTMLElement>(".prose blockquote.twitter-tweet");
+for (const quote of tweets) {
+  const wrap = Object.assign(document.createElement("div"), { className: "embed" });
+  quote.replaceWith(wrap);
+  wrap.appendChild(quote);
+}
+if (tweets.length > 0) {
   const script = Object.assign(document.createElement("script"), { src: "https://platform.twitter.com/widgets.js", async: true, charset: "utf-8" });
   document.body.appendChild(script);
 }

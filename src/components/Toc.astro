@@ -2,6 +2,7 @@
 // 記事の右に固定する目次。h2 だけを出し、h3 は親の h2 の下にたたんでおく (開くのは CSS と src/scripts/post.ts)。
 // 目次が本文の横に並ばない狭い画面では、右上の「目次」ボタンで開くパネルにする
 import type { MarkdownHeading } from "astro";
+import Author from "./Author.astro";
 
 interface Props {
   headings: MarkdownHeading[];
@@ -45,6 +46,7 @@ for (const h of Astro.props.headings) {
         </li>
       ))}
     </ol>
+    <Author variant="toc" />
   </nav>
   </>
 )}
