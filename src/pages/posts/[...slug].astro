@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Toc from "../../components/Toc.astro";
+import Author from "../../components/Author.astro";
 import { formatDate, getPosts, isoDate, readingMinutes, tagUrl, type Post } from "../../lib/posts";
 
 export async function getStaticPaths() {
@@ -30,6 +31,7 @@ const { title, description, date, updated, tags } = post.data;
     <article class="prose">
       <Content />
     </article>
+    <Author variant="end" />
     <p class="back"><a href="/">← 記事一覧</a></p>
   </main>
   <Toc headings={headings} />

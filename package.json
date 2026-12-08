@@ -11,6 +11,7 @@
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "0.4.10",
     "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.7",
     "@shikijs/transformers": "4.6.0",

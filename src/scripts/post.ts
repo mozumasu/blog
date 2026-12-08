@@ -62,6 +62,11 @@ if (toc && prose) {
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
   update();
+  // 幅が 1340px をまたぐと、PC の目次とパネルで見た目が入れ替わる。そのときにアニメーションで一瞬開いて見えないよう、1 フレームだけ止める
+  matchMedia("(max-width: 1340px)").addEventListener("change", () => {
+    toc.classList.add("no-anim");
+    requestAnimationFrame(() => requestAnimationFrame(() => toc.classList.remove("no-anim")));
+  });
 }
 
 // 狭い画面: 「目次」ボタンでパネルを開く。項目を押したとき、パネルの外を押したとき、Esc で閉じる

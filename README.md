@@ -61,6 +61,13 @@ X のポストは、次の形で本文に書くと、カードの形で表示さ
 <small>参照: [リンクの名前](https://example.com/)</small>
 ```
 
+目立たせたい一言は、GitHub と同じ書き方の callout にする。種類は `NOTE`、`TIP`、`IMPORTANT`、`WARNING`、`CAUTION` で、種類ごとに色が変わる。箱の上の名前は英語の小文字で出す（`NOTE` だけは memo）。見出しの要らないお知らせの一文などには、独自の種類の `INFO` を使う。`astro.config.mjs` の `callout` が、枠の付いた箱にする。
+
+```markdown
+> [!NOTE]
+> Chrome を Arc に寄せるのは無理そう。
+```
+
 ## 出力するもの
 
 | パス | 内容 |
