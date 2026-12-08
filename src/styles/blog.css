@@ -12,6 +12,24 @@ html.arrive body::after { content: ""; position: fixed; inset: 0; z-index: 50; p
 html.arrive .page { animation: arrive-rise 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
 @keyframes arrive-fade { to { opacity: 0; visibility: hidden; } }
 @keyframes arrive-rise { from { transform: translateY(6vh); opacity: 0; } }
+/* mozumasu.com へのリンク (data-surface) を押したとき: 下から明るくなって水面へ浮上する (src/scripts/surface.ts)。
+   最後の色は mozumasu.com の水面の色 (#2f9aa6) にそろえる。
+   なめらかに動かすため、動かすのは transform と opacity だけにする (背景の位置や blur は毎フレーム描き直しになる)。
+   グラデーションは画面 3 枚分の高さの ::before に描き、下の 1 枚分から上の 1 枚分まで transform で送る */
+.surface { position: fixed; inset: 0; z-index: 50; pointer-events: none; overflow: hidden; opacity: 0; }
+.surface::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 300%; transform: translateY(-66.667%); will-change: transform;
+  background: linear-gradient(to top, rgba(2,10,20,0) 0%, rgba(14,74,99,0.85) 35%, #2f9aa6 66%); }
+.surface.on { pointer-events: auto; animation: surface-in 0.3s ease-out forwards; }
+.surface.on::before { animation: surface-light 1.2s cubic-bezier(0.45, 0, 0.55, 1) forwards; }
+@keyframes surface-in { to { opacity: 1; } }
+@keyframes surface-light { to { transform: none; } }
+.surface i { position: absolute; top: -10px; border-radius: 50%; background: rgba(214,247,252,0.75); opacity: 0; will-change: transform, opacity;
+  animation: surface-speck var(--t) cubic-bezier(0.4, 0, 0.7, 1) var(--d) forwards; }
+@keyframes surface-speck { 0% { opacity: 0; transform: none; } 15% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(115vh); } }
+.surface b { position: absolute; left: 50%; bottom: 14vh; transform: translateX(-50%); font: 400 11px/1 var(--font-m, monospace); letter-spacing: 0.32em; color: rgba(255,255,255,0.9); opacity: 0;
+  animation: surface-depth 1.2s ease forwards; }
+@keyframes surface-depth { 0%, 30% { opacity: 0; } 60%, 100% { opacity: 1; } }
+body.surfacing .page { transition: transform 1.2s cubic-bezier(0.45, 0, 0.55, 1), opacity 1.2s ease; transform: translateY(18vh); opacity: 0.4; will-change: transform, opacity; }
 header, footer { text-shadow: 0 1px 12px rgba(0,0,0,0.6); }
 nav.top a[aria-current="page"] { text-decoration-color: var(--glow); }
 

@@ -58,7 +58,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
   <div class="page">
     <header>
-      <a class="brand" href={`${BRAND}/`}><img src={`${BRAND}/icon-64.png`} alt="" width="28" height="28" /><span>mozumasu</span></a>
+      <a class="brand" href={`${BRAND}/`} data-surface><img src={`${BRAND}/icon-64.png`} alt="" width="28" height="28" /><span>mozumasu</span></a>
       <nav class="top" aria-label="sites">
         <a href="https://talks.mozumasu.com/">Talks</a><span aria-hidden="true">/</span>
         <a href="/" aria-current="page">Blog</a><span aria-hidden="true">/</span>
@@ -71,9 +71,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
     <footer>
       <div>© 2026 mozumasu</div>
-      <div><a href={`${BRAND}/`}>mozumasu.com</a> · <a href="/rss.xml">RSS</a> · blog.mozumasu.com</div>
+      <div><a href={`${BRAND}/`} data-surface>mozumasu.com</a> · <a href="/rss.xml">RSS</a> · blog.mozumasu.com</div>
     </footer>
   </div>
-  <script>import "../scripts/tank";</script>
+  <script>import "../scripts/tank"; import "../scripts/surface";</script>
 </body>
 </html>
