@@ -53,10 +53,10 @@ nav.top a[aria-current="page"] { text-decoration-color: var(--glow); }
 .prose { max-width: 760px; margin: 0 auto; padding: 24px 24px 64px; font-family: var(--font-j); font-size: 16.5px; line-height: 2; color: rgba(230,247,251,0.9); overflow-wrap: anywhere; }
 .prose > :first-child { margin-top: 0; }
 .prose > * + * { margin-top: 1.3em; }
-.prose h2 { margin-top: 2.6em; font-size: 1.4em; font-weight: 500; line-height: 1.5; color: #fff; display: flex; align-items: center; gap: 12px; }
+.prose h2 { margin-top: 2.2em; font-size: 1.75em; letter-spacing: 0.02em; font-weight: 500; line-height: 1.5; color: #fff; display: flex; align-items: center; gap: 12px; }
 .prose h2::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 12px var(--glow); flex: none; }
-.prose h3 { margin-top: 2.1em; font-size: 1.15em; font-weight: 500; color: #fff; }
-.prose h4 { margin-top: 1.8em; font-size: 1em; font-weight: 500; color: #fff; }
+.prose h3 { margin-top: 1.9em; font-size: 1.4em; line-height: 1.5; font-weight: 500; color: #fff; }
+.prose h4 { margin-top: 1.8em; font-size: 1.15em; font-weight: 500; color: #fff; }
 .prose h2, .prose h3 { scroll-margin-top: 80px; }
 .prose a { color: var(--glow); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(127,227,245,0.4); }
 .prose a:hover { text-decoration-color: currentColor; }
@@ -68,8 +68,13 @@ nav.top a[aria-current="page"] { text-decoration-color: var(--glow); }
 .prose li + li { margin-top: 0.35em; }
 .prose li > ul, .prose li > ol { margin-top: 0.35em; }
 .prose blockquote { padding: 0.2em 0 0.2em 1.1em; border-left: 2px solid var(--glow); color: var(--tank-mute); }
+/* 参照や画像の出典は <small> で書く。<small> だけの段落は、直前の文に寄せて小さく薄く出す */
+.prose small { font-size: 0.78em; color: var(--tank-mute); }
+.prose p:has(> small:only-child) { margin-top: 0.4em; line-height: 1.7; }
 .prose hr { border: 0; height: 1px; margin: 3em 0; background: linear-gradient(90deg, rgba(127,227,245,0), rgba(127,227,245,0.5), rgba(127,227,245,0)); }
 .prose img { max-width: 100%; height: auto; border-radius: 14px; }
+/* 段落に画像だけを置いたときは、本文の幅いっぱいに広げる (小さいスクリーンショットも本文と横幅をそろえる) */
+.prose p > img:only-child { width: 100%; }
 .prose figure { margin-top: 1.8em; }
 .prose figcaption { margin-top: 0.6em; font-size: 0.8em; color: var(--tank-mute); text-align: center; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.9em; display: block; overflow-x: auto; }
@@ -77,8 +82,10 @@ nav.top a[aria-current="page"] { text-decoration-color: var(--glow); }
 .prose th { color: var(--glow); font-family: var(--font-m); font-size: 0.8em; letter-spacing: 0.12em; font-weight: 400; }
 .prose :not(pre) > code { padding: 0.15em 0.4em; border-radius: 6px; background: rgba(127,227,245,0.12); font-family: var(--font-m); font-size: 0.84em; }
 
-/* X の埋め込み (src/scripts/post.ts)。カードになったら真ん中に置く */
-.prose .twitter-tweet-rendered { margin-left: auto !important; margin-right: auto !important; }
+/* X の埋め込み (src/scripts/post.ts が .embed で包む)。X のスクリプトはカードに上下 10px の余白を直接付けるので、
+   本文の段落より広い余白は外側の .embed に付ける (余白は重なり、広いほうが残る)。カードは真ん中に置く */
+.prose .embed { margin: 2.2em 0; }
+.prose .twitter-tweet-rendered { margin-inline: auto; }
 
 /* ---- コードブロック (Shiki。transformer は astro.config.mjs) ---- */
 /* Shiki が style に書くテーマの背景色を、水槽になじむ色で上書きする */
@@ -174,6 +181,8 @@ nav.top a[aria-current="page"] { text-decoration-color: var(--glow); }
   .log time { padding-top: 0; }
   .exhibit { padding: 32px 20px 24px; }
   .prose { padding: 16px 20px 48px; font-size: 15.5px; }
+  .prose h2 { font-size: 1.5em; }  /* 記事のタイトル (最小 26px) より大きくしない */
+  .prose h3 { font-size: 1.25em; }
   .prose pre { font-size: 12px; }
   .back { padding: 0 20px 72px; }
 }

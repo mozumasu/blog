@@ -82,8 +82,14 @@ if (toc && toggle) {
 }
 
 // X の埋め込み: 本文に <blockquote class="twitter-tweet"> があるときだけ、X のスクリプトを読み込んでカードにする。
-// 読み込めなくても、引用とリンクとして読める
-if (document.querySelector(".prose blockquote.twitter-tweet")) {
+// 読み込めなくても、引用とリンクとして読める。カードの上下の余白を付けるため、先に .embed で包む (blog.css)
+const tweets = document.querySelectorAll<HTMLElement>(".prose blockquote.twitter-tweet");
+for (const quote of tweets) {
+  const wrap = Object.assign(document.createElement("div"), { className: "embed" });
+  quote.replaceWith(wrap);
+  wrap.appendChild(quote);
+}
+if (tweets.length > 0) {
   const script = Object.assign(document.createElement("script"), { src: "https://platform.twitter.com/widgets.js", async: true, charset: "utf-8" });
   document.body.appendChild(script);
 }
