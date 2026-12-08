@@ -4,21 +4,26 @@ description: Arc で気に入っていた機能を軸に、Ardia、Vivaldi、Chr
 date: 2026-12-07
 tags: [browser, arc]
 emoji: 🧭
-draft: true
+draft: false
 ---
 
-結論: Arc の後継の Dia か、OSS の Ardia が良さそう。
+> [!INFO]
+> この記事は [ミライトデザインアドベントカレンダー2026](https://qiita.com/advent-calendar/2026/miraito-inc) の6日目の記事です!!  
+> 5日目は mari さんの [「ソフトウェアテストの原則」とは？](https://qiita.com/otk_m_1649/items/abc702b67e6c3059b365) でした。
+
+好きなブラウザのショートカットキーは ⌘ SHIFT A ❗  
+**結論**: Arc の後継の Dia か、OSS の Ardia が良き❗
 
 ## Arc から移行する理由
 
-Arc は 2026 年 12 月 22 日に終了するとArc の公式アカウントが X で発表した。
+Arcの公式アカウントがArcを2026年12月22 日に終了すると発表したため。
 
 <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true">
 <p>We've decided to sunset Arc on December 22, 2026.</p>
 <a href="https://twitter.com/arcinternet/status/2113301454597640570">@arcinternet の投稿</a>
 </blockquote>
 
-同じ投稿によると、Dia に移ると、パスワード、ブックマーク、拡張機能、履歴、Spaces、Folders、Tab Groups を引き継げる。
+公式からは Dia への移行が案内されており、パスワード、ブックマーク、拡張機能、履歴、Spaces、Folders、Tab Groups を Arc から引き継ぐことができる。
 
 The Browser Company は 2025 年 5 月に Arc の開発を止めて Dia に注力し、2025 年 9 月には Atlassian が The Browser Company を買収すると発表していた。
 
@@ -28,52 +33,61 @@ The Browser Company は 2025 年 5 月に Arc の開発を止めて Dia に注�
 
 公式サイト: <https://arc.net/>
 
-Arc は今までのブラウザでの体験をまるっと変えてくれたブラウザである。たとえば、次のような機能がある。
+Arc は今までのブラウザでの体験をまるっと変えてくれたブラウザである。
+
+その人気っぷりは、Arc の移行先の候補をリスト化するサイト [arclikes.com](https://arclikes.com/) が出てくるほどである。
+リストにはないが、[Zigzag](https://zigzagbrowser.com/) というブラウザもあるらしい。
+
+<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true">
+<a href="https://twitter.com/matsuu/status/2126941026594222456">@matsuu の投稿</a>
+</blockquote>
+
+
 
 ### Arcブラウザの好きポイント
 
-- 複数のプロファイルを 1 つのウィンドウで切り替えられる
-- タブ
-  - 縦に並べて表示できる
-  - タブの表示と非表示を切り替えられる
+- 仕事用と個人用など、アカウントごとに分けたプロファイルを 1 つのウィンドウで切り替えられる
+
+![Arc で、1 つのウィンドウのままプロファイルを切り替える](./arc-alternatives/arc-profiles.gif)
+
+- 縦タブ
+  - タブの表示/非表示の切り替え（⌘S）
   - ピン留め（⌘D）
-  - ピン留めしたタブ以外を、時間が経つと自動でアーカイブする（Auto Archive）
-  - お気に入りのタブ（Favorites）
-  - Live Folders: GitHub のプルリクエストを、更新に合わせて自動でタブとして並べるフォルダー。レビューを頼まれたプルリクエストのタブが追加され、マージされると自動で消える。これでタスクを管理していた
+  - ピン留めしたタブ以外を時間経過で削除（Auto Archive）
+  - お気に入りのタブでタブの位置を固定化（Favorites）
+  - PRのタブの自動反映（Live Folders）
 
-<!-- 画像: Arc のサイドバー（Favorites、ピン留めしたタブ、Live Folders） -->
 
-- ⌘T で、画面の真ん中に入力欄がポップアップする
-  - 作業を始めるときに視線を動かさなくていい。なぜタブを開くたびに、視線を画面の上端まで持っていかないといけないのか
-  - 検索しようかなと思ってやっぱりやめたときに、空のタブが残らない
+![Arc のサイドバーの Live Folders（Pull Requests）。プルリクエストがタブとして並ぶ](./arc-alternatives/arc-live-folders.png)
+
+タブ=タスクの状態管理 といった使い方ができるのがお気に入り
+
+- ⌘T で検索バーが画面の真ん中にポップアップ
+  - 作業を始めるときに視線を動かさなくていい。
+  なぜタブを開くたびに、視線を画面の上端まで持っていかないといけないのか
+  - やっぱ検索するの止めた!ってなったとに空タブが残らない
 
 ![Arc で ⌘T を押すと、画面の真ん中に入力欄が開く](./arc-alternatives/arc-command-bar.png)
 
-- Alt-Tab のようなタブの切り替え（Ctrl+Tab）
-  - 今のタブと前に見ていたタブを、順に切り替えられる
-  - 切り替えるときに、直近の 5 つのタブがプレビュー付きで表示される  
-  5 つ以上前のタブを頻繁に見ることはないので、探す時間が短くなる
+- [Alt-Tab](https://github.com/lwouis/alt-tab-macos) のようなタブの切り替え（Ctrl+Tab）
+  - 今のタブと前に見ていたタブを順に切り替えられる
+  - 切り替えるときに直近の 5 つのタブがプレビュー付きで表示される  
+  5 つ以上前のタブを頻繁に見ることはないので探す時間が短くなる
 
 ![Arc で Ctrl+Tab を押すと、直近のタブがプレビュー付きで並ぶ](./arc-alternatives/arc-tab-switcher.png)
 
-自分にとって最高のブラウザ体験は次の 4 つを満たすものだ。
+### 求めるブラウザの姿
+
+最高のブラウザ体験に必要な要素は以下のものだと考えている。
 
 - 視線の動きが最小限
 - タブを管理する機能が豊富
 - タブを楽に探せる
 - ショートカットキーを変更できる
 
-これらの好きポイントを満たすブラウザに移行したい。
+これらを満たすブラウザに移行したい。
 
 ## 移行先の候補
-
-Arc の移行先の候補をリスト化するサイト（[arclikes.com](https://arclikes.com/)）が出てくる人気っぷりである。
-
-リストにはないが、[Zigzag](https://zigzagbrowser.com/) というブラウザもあるらしい。
-
-<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true">
-<a href="https://twitter.com/matsuu/status/2126941026594222456">@matsuu の投稿</a>
-</blockquote>
 
 とりあえず目についた次の 4 つを試してみた。
 
@@ -89,14 +103,14 @@ Arc の移行先の候補をリスト化するサイト（[arclikes.com](https:/
 | ピン留め | ○ | ○ | ○ | ○ |
 | 時間が経つとタブを片づける | ○ | × | × | ○ |
 | Live Folders | ○ | × | × | ○ |
-| ⌘T で真ん中に入力欄 | ○ | × | × | ○ |
+| ⌘T で真ん中に入力欄 | ○ | ○ | × | ○ |
 | Alt-Tab のようなタブの切り替え | ○ | ○ | × | ○ |
 
 ### Ardia
 
 公式サイト: <https://ardia.dev/>
 
-Ardia は Arc のサイドバーと Dia の作りを取り入れた、OSS の Chromium ベースのブラウザ。かなり Arc に近い。
+Ardia は Arc のサイドバーと Dia の作りを取り入れた OSS の Chromium ベースのブラウザ。かなり Arc に近い。
 
 Arc との違いは Live Folders を使うのに GitHub の Personal Access Token（PAT）を設定する必要があり、初期設定が手間なくらい。ピン留めのショートカットは ⌥⇧⌘D で、⌘D はブックマークになっている。ショートカットは設定で変えられる。
 
@@ -122,53 +136,61 @@ Ardia は、開いたタブを元のタブの下にまとめてくれる。⌘ +
 
 - タブの表示やレイアウトなど、UI の選択肢が豊富
 - サイドバーで X を開けて捗る
-- RSS に対応している
-- Ctrl+Tab で、最近使った順にタブを切り替えられる。切り替えるときの表示は、プレビューが中心の形と、リストとプレビューの形から選べる
 
 ![Vivaldi のサイドバー（右）で X を開き、左のタブで検索結果を見ている](./arc-alternatives/vivaldi-sidebar.png)
 
-見送った理由は次の 2 つ。
+- RSS に対応している
+- Ctrl+Tab で、最近使った順にタブを切り替えられる。切り替えるときの表示は、プレビューが中心の形と、リストとプレビューの形から選べる
 
-- 1 つのウィンドウでプロファイルを切り替えられない
-- 新しいタブを作ると、入力欄が右上に来てしまう。検索をやめたときに空のタブが残る
+![Vivaldi で Ctrl+Tab を押すと、最近使った順にタブのプレビューが並ぶ](./arc-alternatives/vivaldi-tab-cycler-preview.png)
 
-<!-- 画像: Vivaldi で新しいタブを開いたときの、右上の入力欄 -->
+![Vivaldi で Ctrl+Tab を押すと、最近使った順のタブのリストとプレビューが出る](./arc-alternatives/vivaldi-tab-cycler.png)
+
+- ⌘T にクイックコマンドを割り当てると、Arc のように画面の真ん中に入力欄が出る。設定のクイックコマンドで「新しいタブでリンクを開く」を有効にすると、開いたページは新しいタブに出る。Esc で閉じれば、空のタブは残らない
+
+![Vivaldi で ⌘T を押すと、ページの上にクイックコマンドの入力欄が開く](./arc-alternatives/vivaldi-quick-commands.png)
+
+見送った理由は、1 つのウィンドウでプロファイルを切り替えられないこと。
+設定画面の見易さや項目の多さは断トツで良かった。
+プロファイル切り替えよりも優先したい機能あればメインになりうるので、誰か私にVivaldi布教記事を頼む。
 
 ### Chrome
 
-公式サイト: <https://www.google.com/chrome/>
+このご時世 Chrome が安心かなと思ったのだが、かゆいところに手が届かない。  
+縦タブには対応している。
 
-このご時世、Chrome が安心かなと思ったのだが、やはりかゆいところに手が届かない。縦タブには対応している。
+<small>参照: [Chromeの垂直タブ機能を有効化する](https://zenn.dev/naopusyu/articles/f1381ed7341574)</small>
 
 見送った理由は次のとおり。
 
 - 1 つのウィンドウでプロファイルを切り替えられない
-- Alt-Tab のようなタブの切り替えができない
-- タブの名前を変えられない
-- タブを完全には非表示にできず、アイコンが残ってしまう
+- Alt-Tab のようなタブの切り替えができない  
+  タブサイクラーの拡張機能はあるが、プレビューが無いので代用は難しそう
+- タブのリネーム不可
+- タブを完全には非表示にできずアイコンが残ってしまう
+
+![Chrome の縦タブをたたんでも、左にタブのアイコンが残る](./arc-alternatives/chrome-vertical-tabs.png)
+
 - タブをグループにまとめるショートカットを変更できない
-- 拡張機能で Arc に寄せたタブを追加できるが、元の Chrome のタブを非表示にできないので、タブのバーが 2 つになってしまう
-- 新しいタブを作ると、入力欄が上に来てしまう。検索をやめたときに空のタブが残る
+- 拡張機能で Arc に寄せたタブを追加できるが、元の Chrome のタブを非表示にできないのでタブのバーが 2 つになってしまう
+- 新しいタブを作ると入力欄が上に来てしまう。検索をやめたときに空のタブが残る
+
+> [!INFO]
+> Chrome を Arc に寄せるのは無理そう。
 
 ### Dia
 
 公式サイト: <https://www.diabrowser.com/>
 
-リリースされた当初にはなかった縦タブが、いつの間にか追加されていた。
+リリースされた当初にはなかった縦タブがいつの間にか追加されていた。
 
-Arc の後継とあってサクサク動く。Arc からサクッと移行できるので、試すハードルが低い。Arc の機能に近いものもそろってきている。
+Arc の後継とあってサクサク動く。Arc からサクッと移行できるので試すハードルが低い。  
+久しぶりに使ったら使用感がArcに近づいていてビックリ。
 
-- Live Groups: Arc の Live Folders にあたる機能。自分のプルリクエストと、レビューを頼まれたプルリクエストが自動で並ぶ。Arc から移行すると、Live Folders は Live Groups として引き継がれる
-- tidy tabs: しばらく触っていないタブが 10 個以上あると、片づけるかを聞いてくる。片づけたタブはアーカイブされる。Arc と違い、片づける前に確認してくる
+- 基本的な機能はArcとほぼ同じで、有料プランに課金するとAI機能が使える。
+- MTGの時間になるとポップアップがでてここからMeetに参加できる
 
-<!-- 画像: Dia の Live Groups -->
-
-縦タブは、Dia の開発者のポストで紹介されている。
-
-<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true">
-<p>Vertical tab option is available today in @diabrowser!</p>
-<a href="https://twitter.com/adamstern_/status/1942215020592709773">@adamstern_ の投稿</a>
-</blockquote>
+![Dia で会議の時間になると出るポップアップ。Join Meet から Google Meet に参加できる](./arc-alternatives/dia-meeting-popup.png)
 
 #### Esc で空のタブを閉じられない
 
@@ -189,20 +211,16 @@ Dia 1.60.0 の[リリースノート](https://www.diabrowser.com/changelog/mac/1
 
 ![DiaTweaks を入れた Dia で ⌘T を押すと、今のページの上にコマンドバーが開く](../../assets/posts/arc-alternatives/dia-tweaks-command-bar.png)
 
-ただし、次の点に注意が要る。
+Dia本体で空の新しいタブを閉じれるようになるまではこちらを利用する。
 
-- パッチを当てた Dia は自分の Mac で署名し直され、hardened runtime が外れる
-- 署名用の証明書がキーチェーンに残る
-- Dia 本体の自動更新が止まり、代わりに DiaTweaks が新しい Dia を確かめる
-
-dotfiles では DiaTweaks のバージョンを固定し、nix-darwin を反映したときに入るようにした。
-
-OSS ではないことが気にならなければ、こちらでよさそう。
 
 ## 最後に
 
-Chrome を Arc に寄せるのはムズかったので、当面は Dia を使っていく。
+Chrome を Arc に寄せるのはムズかったので当面は Dia を使っていく。
+OSSの中ではAridaが最も使用感がArcに近かったので今後に期待したい。
 
-ブラウザを移行するハメになったりするから Chrome を使っておけばいいじゃん、という声もあると思う。
+ブラウザを移行するハメになったりするから、Chrome を使っておけばいいじゃん、という声もあると思う。
 
-それでも、既存の UI の制限を受け入れて縛られるくらいなら、新しいものをキャッチアップしたほうが総合的なコストは低いし、手段の引き出しを増やすことにもつながる。だから、たぶんブラウザ探しの旅は止められないと思う。
+それでも、既存の UI の制限を受け入れて縛られるくらいなら新しいものをキャッチアップしたほうが総合的なコストは低いし、手段の引き出しも増える。  
+
+だから、たぶんブラウザ探しの旅は止められないと思う。
