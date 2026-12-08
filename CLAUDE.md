@@ -18,6 +18,10 @@
   目次は h2 だけを出し、読んでいる節とカーソルを乗せた節で h3 を開く。画面幅 1340px 以下では、本文の横に出す代わりに、
   記事の冒頭のたためる目次と、それが画面から消えたあとに右上に出る「目次」ボタンのパネルにする
 - `/posts.json` は mozumasu.com のトップページが読む想定。形を変えるときは mozumasu.com 側も直す
+- 記事ごとの OGP 画像は、ビルドのときに `src/pages/og/[...slug].png.ts` と `src/lib/og.ts` で作る。satori で文字をパスにした SVG を、sharp で `src/assets/og/background.png` に重ねる。
+  フォントは `src/assets/og/` に置いた TTF を使う (satori は woff2 と可変フォントを読めない)。背景は `tank.ts` の `?t=12` の 1 コマを 1200x630 で書き出したもの。
+  `tank.ts` の見た目を変えたら、1200x630 の画面で `?t=12` を開き、`#tank` を `toDataURL()` で書き出して差し替える
+- satori は `width` と `height` に `padding` を足した大きさで並べるので、外枠には `boxSizing: "border-box"` を付ける
 
 ## ローカル確認
 

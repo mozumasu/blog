@@ -13,7 +13,7 @@ const { post } = Astro.props as { post: Post };
 const { Content, headings } = await render(post);
 const { title, description, date, updated, tags } = post.data;
 ---
-<Base title={title} description={description} ogType="article" depth>
+<Base title={title} description={description} ogType="article" ogImage={`/og/${post.id}.png`} depth>
   <main>
     <div class="exhibit">
       <a class="no" href="/">← Blog</a>

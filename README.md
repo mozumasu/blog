@@ -67,5 +67,6 @@ X のポストは、次の形で本文に書くと、カードの形で表示さ
 | `/posts.json` | mozumasu.com のトップページ (Recent) 用の記事一覧。`activities.json` と同じ形。CORS は `public/_headers` で mozumasu.com だけ許可 |
 
 ## デプロイ
+| `/og/<slug>.png` | 記事ごとの OGP 画像 (1200x630)。`src/lib/og.ts` が、水槽の背景にタイトルと日付とタグを重ねて作る |
 
 main への push で GitHub Actions が `pnpm build` と `wrangler deploy` を実行する。リポジトリの secrets に `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` が要る（mozumasu.com と同じもの）。

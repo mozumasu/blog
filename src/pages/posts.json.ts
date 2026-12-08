@@ -10,6 +10,7 @@ export async function GET(context: APIContext) {
     date: isoDate(post.data.date),
     title: post.data.title,
     url: new URL(postUrl(post), context.site).href,
+    thumb: new URL(`/og/${post.id}.png`, context.site).href,
     emoji: post.data.emoji,
     tags: post.data.tags,
   }));

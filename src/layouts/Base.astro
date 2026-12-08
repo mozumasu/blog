@@ -9,11 +9,14 @@ interface Props {
   ogType?: "website" | "article";
   /** 記事ページ用。読み進めるほど背景を暗くする (src/scripts/tank.ts) */
   depth?: boolean;
+  /** og:image にするサイト内のパス (記事ページは /og/<id>.png)。なければ mozumasu.com の画像 */
+  ogImage?: string;
 }
 
 const BRAND = "https://mozumasu.com";
 const SITE_NAME = "Blog by mozumasu";
-const { title, description = "mozumasu のブログ", ogType = "website", depth = false } = Astro.props;
+const { title, description = "mozumasu のブログ", ogType = "website", depth = false, ogImage } = Astro.props;
+const image = ogImage ? new URL(ogImage, Astro.site).href : `${BRAND}/og.png?v=2`;
 const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -35,7 +38,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:site_name" content={SITE_NAME} />
-  <meta property="og:image" content={`${BRAND}/og.png?v=2`} />
+  <meta property="og:image" content={image} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@mozumasu" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
