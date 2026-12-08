@@ -9,7 +9,8 @@ canvas#tank { position: fixed; inset: 0; width: 100%; height: 100%; display: blo
 .page { position: relative; z-index: 1; }
 /* mozumasu.com のトップページから潜ってきたとき (Base.astro が html に .arrive を付ける): 暗い幕が薄れ、本文が下から浮かぶ */
 html.arrive body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; background: #020a14; animation: arrive-fade 1.1s ease-out forwards; }
-html.arrive .page { animation: arrive-rise 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+/* backwards: 終わったあとは .page に効かせない。both だと終わった値を持ち続け、浮上するとき (body.surfacing) の transition を上書きして 1 フレームで沈む */
+html.arrive .page { animation: arrive-rise 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) backwards; }
 @keyframes arrive-fade { to { opacity: 0; visibility: hidden; } }
 @keyframes arrive-rise { from { transform: translateY(6vh); opacity: 0; } }
 /* mozumasu.com へのリンク (data-surface) を押したとき: 下から明るくなって水面へ浮上する (src/scripts/surface.ts)。
