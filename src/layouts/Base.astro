@@ -44,6 +44,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href={`${BRAND}/brand.css`} />
+  <!-- mozumasu.com のトップページから来たとき: 向こうで潜った暗い画面 (#020a14) から明けていく (blog.css の .arrive) -->
+  <script is:inline>
+    try {
+      if (new URL(document.referrer).origin === "https://mozumasu.com" && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.classList.add("arrive");
+    } catch {}
+  </script>
 </head>
 <body data-depth={depth ? "" : undefined}>
   <canvas id="tank" aria-hidden="true"></canvas>

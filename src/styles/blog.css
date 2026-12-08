@@ -7,6 +7,11 @@ canvas#tank { position: fixed; inset: 0; width: 100%; height: 100%; display: blo
 /* 記事ページで読み進めると暗くなる幕 (--dark は tank.ts が書く) */
 .shade { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: #01060c; opacity: var(--dark); transition: opacity 0.4s linear; }
 .page { position: relative; z-index: 1; }
+/* mozumasu.com のトップページから潜ってきたとき (Base.astro が html に .arrive を付ける): 暗い幕が薄れ、本文が下から浮かぶ */
+html.arrive body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; background: #020a14; animation: arrive-fade 1.1s ease-out forwards; }
+html.arrive .page { animation: arrive-rise 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes arrive-fade { to { opacity: 0; visibility: hidden; } }
+@keyframes arrive-rise { from { transform: translateY(6vh); opacity: 0; } }
 header, footer { text-shadow: 0 1px 12px rgba(0,0,0,0.6); }
 nav.top a[aria-current="page"] { text-decoration-color: var(--glow); }
 
