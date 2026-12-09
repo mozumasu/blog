@@ -21,10 +21,18 @@ if (canvas && ctx) {
   }));
   const SNOW = Array.from({ length: mobile ? 70 : 150 }, () => ({ x: rnd(), y: rnd(), z: rnd(), ph: rnd() * 6.28 }));
 
+  // 高さは 100lvh (アドレスバーを隠したときの高さ) で決める。スマホはスクロールのたびにアドレスバーが出入りして
+  // innerHeight が変わる。そのたびにキャンバスを作り直すと、中身が消えて次に描くまで背景の黒が見える
+  const probe = document.body.appendChild(document.createElement("div"));
+  probe.style.cssText = "position:fixed;top:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none";
+  /** 大きさが変わって作り直したら true */
   const resize = () => {
-    W = innerWidth; H = innerHeight;
+    const w = innerWidth, h = Math.max(probe.offsetHeight, innerHeight);
+    if (w === W && h === H) return false;
+    W = w; H = h;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return true;
   };
 
   const draw = (t: number) => {
@@ -83,7 +91,9 @@ if (canvas && ctx) {
 
   const stillT = fixed !== null ? Number(fixed) || 0 : 2.5;
   resize(); shade();
-  addEventListener("resize", () => { resize(); if (still) draw(stillT); });
+  // 作り直したキャンバスは空なので、次のフレームを待たずにすぐ描く
+  let lastT = stillT;
+  addEventListener("resize", () => { if (resize()) draw(lastT); });
   addEventListener("scroll", shade, { passive: true });
 
   if (still) {
@@ -95,7 +105,8 @@ if (canvas && ctx) {
       raf = requestAnimationFrame(loop);
       if (now - last < 33) return; // 30fps で十分
       last = now;
-      draw((now - t0) / 1000);
+      lastT = (now - t0) / 1000;
+      draw(lastT);
     };
     const start = () => { if (!raf) raf = requestAnimationFrame(loop); };
     const stop = () => { cancelAnimationFrame(raf); raf = 0; };
