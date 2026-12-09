@@ -233,11 +233,15 @@ Xで教えてもらったブラウザも試してみた。
 
 ### Cra
 
-ほぼArcの機能がある
-Live foldersも設定不要で、GitHub以外とも連携できるのが魅力
+ほぼArcの機能がある。
+Live foldersも設定不要で、GitHub以外とも連携できるのが魅力。
 
 ![Cra で Space を右クリックしたメニューの Live Folders。連携先は Azure DevOps、GitHub、GitLab、Jira、RSS フィードで、Arc よりも種類が多い](./arc-alternatives/cra-live-folders-menu.png)
 
-拡張機能をピン留めすることもできるので拡張機能を多用する人にはありがたい
+拡張機能をピン留めすることもできるので拡張機能を多用する人にはありがたい。
 
 ![Cra のサイドバーの上に、拡張機能のアイコンをピン留めして並べられる](./arc-alternatives/cra-pinned-extensions.png)
+
+設定（⌘,）の Links にある「Links from other apps open in Little Window」が ON だと、Slack などほかのアプリで踏んだリンクが Little Window（小さいウィンドウ）で開き、⌘O でタブに開き直す手間がかかる。OFF にすると、最初から普通のタブで開く。
+
+![Cra の設定の Links。「Links from other apps open in Little Window」を OFF にすると、ほかのアプリのリンクが新しいウィンドウではなくタブで開く](./arc-alternatives/cra-little-window-setting.png)
