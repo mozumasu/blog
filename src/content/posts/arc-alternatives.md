@@ -57,7 +57,6 @@ Arc は今までのブラウザでの体験をまるっと変えてくれたブ�
   - お気に入りのタブでタブの位置を固定化（Favorites）
   - PRのタブの自動反映（Live Folders）
 
-
 ![Arc のサイドバーの Live Folders（Pull Requests）。プルリクエストがタブとして並ぶ](./arc-alternatives/arc-live-folders.png)
 
 タブ=タスクの状態管理 といった使い方ができるのがお気に入り
@@ -217,10 +216,28 @@ Dia本体で空の新しいタブを閉じれるようになるまではこち�
 ## 最後に
 
 Chrome を Arc に寄せるのはムズかったので当面は Dia を使っていく。
-OSSの中ではAridaが最も使用感がArcに近かったので今後に期待したい。
+OSSの中ではArdiaが最も使用感がArcに近かったので今後に期待したい。
 
 ブラウザを移行するハメになったりするから、Chrome を使っておけばいいじゃん、という声もあると思う。
 
 それでも、既存の UI の制限を受け入れて縛られるくらいなら新しいものをキャッチアップしたほうが総合的なコストは低いし、手段の引き出しも増える。  
 
 だから、たぶんブラウザ探しの旅は止められないと思う。
+
+---
+
+## 追伸
+
+Xで教えてもらったブラウザも試してみた。
+実際のユーザーの声ってありがたいネ。
+
+### Cra
+
+ほぼArcの機能がある
+Live foldersも設定不要で、GitHub以外とも連携できるのが魅力
+
+![Cra で Space を右クリックしたメニューの Live Folders。連携先は Azure DevOps、GitHub、GitLab、Jira、RSS フィードで、Arc よりも種類が多い](./arc-alternatives/cra-live-folders-menu.png)
+
+拡張機能をピン留めすることもできるので拡張機能を多用する人にはありがたい
+
+![Cra のサイドバーの上に、拡張機能のアイコンをピン留めして並べられる](./arc-alternatives/cra-pinned-extensions.png)
