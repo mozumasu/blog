@@ -26,7 +26,7 @@ const external = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     date: z.coerce.date(),
-    url: z.url(),
+    url: z.url({ protocol: /^https?$/ }),
     // 記事一覧で、タイトルの横に出すサイトの名前
     site: z.string(),
   }),
