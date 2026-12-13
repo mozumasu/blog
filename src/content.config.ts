@@ -1,5 +1,5 @@
 import { defineCollection } from "astro:content";
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const posts = defineCollection({
@@ -19,4 +19,17 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+// ほかのサイト (note など) に書いた記事。記事一覧にだけ並べ、リンクはそのサイトへ飛ぶ
+const external = defineCollection({
+  loader: file("./src/content/external.json"),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    date: z.coerce.date(),
+    url: z.url(),
+    // 記事一覧で、タイトルの横に出すサイトの名前
+    site: z.string(),
+  }),
+});
+
+export const collections = { posts, external };

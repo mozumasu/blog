@@ -1,10 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import Hall from "../components/Hall.astro";
-import { getPosts } from "../lib/posts";
+import { getListItems } from "../lib/posts";
 
-const posts = await getPosts();
+const items = await getListItems();
 ---
 <Base>
-  <Hall title="Blog" lead={'CLI とキーボードの、深いところの話。 <a href="https://zenn.dev/mozumasu">Zenn の記事 →</a>'} posts={posts} />
+  <Hall title="Blog" lead={'CLI とキーボードの、深いところの話。 <a href="https://zenn.dev/mozumasu">Zenn の記事 →</a>'} items={items} />
 </Base>
