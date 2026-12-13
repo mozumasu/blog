@@ -245,3 +245,28 @@ Live foldersも設定不要で、GitHub以外とも連携できるのが魅力�
 設定（⌘,）の Links にある「Links from other apps open in Little Window」が ON だと、Slack などほかのアプリで踏んだリンクが Little Window（小さいウィンドウ）で開き、⌘O でタブに開き直す手間がかかる。OFF にすると、最初から普通のタブで開く。
 
 ![Cra の設定の Links。「Links from other apps open in Little Window」を OFF にすると、ほかのアプリのリンクが新しいウィンドウではなくタブで開く](./arc-alternatives/cra-little-window-setting.png)
+
+#### 設定ファイル
+
+Cra は設定を `~/Library/Application Support/Cra/settings.json` に JSON で保存している。中には `tabHeight` や `autoPictureInPicture` のように、設定画面の項目に当たりそうなキーが150個ほど並ぶ。設定を変えるたびに Cra がこのファイルを書き直し、直前の内容を `settings.json.bak` に残す。ショートカットキーを変えるキーは見当たらなかった。
+
+Arc と Dia にはこうした設定をまとめたファイルがない。
+
+| ブラウザ | 設定の置き場所 | 中身 |
+| --- | --- | --- |
+| Cra | `~/Library/Application Support/Cra/settings.json` | 設定画面の項目に当たりそうなキー |
+| Arc | `defaults` の `company.thebrowser.Browser` と `~/Library/Application Support/Arc/Storable*.json` | ウィンドウの位置や内部のフラグ、サイドバーやアーカイブの状態。ショートカットキーの上書きは `StorableKeyBindings.json` |
+| Dia | `defaults` の `company.thebrowser.dia` | ウィンドウや PiP の位置 |
+
+dotfiles で設定を管理するなら Cra が一番扱いやすい。ただしシンボリックリンクにした `settings.json` は使えない。Cra 0.1.69 で試すと、起動しただけでリンクが `settings.json.bak` に移され、同じ内容の普通のファイルが `settings.json` に書かれた。終了するとこの `.bak` も普通のファイルになり、リンク先のファイルは書き換わらなかった。
+
+### Zen
+
+公式サイト: <https://zen-browser.app/>
+
+Firefox ベースのブラウザ。
+
+- 細かく設定させていただけそう
+- ⌘⇧A の表示が好み
+
+見送った理由は、Chrome ウェブストアの拡張機能を入れられないこと。Zen は Firefox ベースなので、入れられるのは Firefox 用のアドオンだけ。たとえば [Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm)（Playwright MCP の拡張機能）は Chrome 版しかないので使えない。
