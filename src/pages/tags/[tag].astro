@@ -1,19 +1,19 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Hall from "../../components/Hall.astro";
-import { getPosts, type Post } from "../../lib/posts";
+import { getPosts, postItem, type ListItem } from "../../lib/posts";
 
 export async function getStaticPaths() {
   const posts = await getPosts();
   const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
   return tags.map((tag) => ({
     params: { tag },
-    props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
+    props: { tag, items: posts.filter((p) => p.data.tags.includes(tag)).map(postItem) },
   }));
 }
 
-const { tag, posts } = Astro.props as { tag: string; posts: Post[] };
+const { tag, items } = Astro.props as { tag: string; items: ListItem[] };
 ---
 <Base title={`#${tag}`} description={`#${tag} の記事`}>
-  <Hall title={`#${tag}`} posts={posts} tag={tag} />
+  <Hall title={`#${tag}`} items={items} tag={tag} />
 </Base>

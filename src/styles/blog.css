@@ -61,6 +61,8 @@ nav.top a[aria-current="page"] { text-decoration-color: var(--glow); }
 .log .tags { margin-top: 8px; font-size: 10px; letter-spacing: 0.06em; color: var(--tank-mute); }
 .log .draft { margin-left: 10px; padding: 2px 8px; border-radius: 999px; vertical-align: 2px; font-family: var(--font-m); font-size: 10px; letter-spacing: 0.12em;
   color: #021018; background: #ffd27a; }
+.log .site { margin-left: 10px; padding: 2px 8px; border: 1px solid var(--tank-mute); border-radius: 999px; vertical-align: 2px; font-family: var(--font-m); font-size: 10px; letter-spacing: 0.12em;
+  color: var(--tank-mute); }
 .empty { max-width: 760px; margin: 0 auto; font-family: var(--font-j); color: var(--tank-mute); }
 
 /* ---- 記事の見出し ---- */

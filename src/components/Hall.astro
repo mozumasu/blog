@@ -1,15 +1,15 @@
 ---
 // 記事一覧の画面 (トップとタグのページ)。見出し、タグの絞り込み、1 記事 1 行のリスト
-import { formatDate, getPosts, isoDate, postUrl, tagUrl, type Post } from "../lib/posts";
+import { formatDate, getPosts, isoDate, tagUrl, type ListItem } from "../lib/posts";
 
 interface Props {
   title: string;
   lead?: string;
-  posts: Post[];
+  items: ListItem[];
   /** タグのページなら、そのタグ。絞り込みの「all」の代わりに選ばれた状態にする */
   tag?: string;
 }
-const { title, lead, posts, tag } = Astro.props;
+const { title, lead, items, tag } = Astro.props;
 
 // 絞り込みに出すタグ: 全記事で多い順
 const counts = new Map<string, number>();
@@ -18,7 +18,7 @@ const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
 ---
 <main class="hall">
   <div class="hall-head">
-    <div class="kicker">blog.mozumasu.com · {posts.length} posts</div>
+    <div class="kicker">blog.mozumasu.com · {items.length} posts</div>
     <h1>{title}</h1>
     {lead && <p set:html={lead} />}
     {tags.length > 0 && (
@@ -28,16 +28,16 @@ const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       </nav>
     )}
   </div>
-  {posts.length > 0 ? (
+  {items.length > 0 ? (
     <ol class="logs">
-      {posts.map((post) => (
+      {items.map((item) => (
         <li>
-          <a class="log" href={postUrl(post)}>
-            <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+          <a class="log" href={item.href} {...(item.site && { target: "_blank", rel: "noopener" })}>
+            <time datetime={isoDate(item.date)}>{formatDate(item.date)}</time>
             <div>
-              <h3>{post.data.title}{post.data.draft && <span class="draft">draft</span>}</h3>
-              <p>{post.data.description}</p>
-              {post.data.tags.length > 0 && <div class="tags">{post.data.tags.map((t) => `#${t}`).join(" ")}</div>}
+              <h3>{item.title}{item.draft && <span class="draft">draft</span>}{item.site && <span class="site">{item.site} ↗</span>}</h3>
+              {item.description && <p>{item.description}</p>}
+              {item.tags.length > 0 && <div class="tags">{item.tags.map((t) => `#${t}`).join(" ")}</div>}
             </div>
           </a>
         </li>

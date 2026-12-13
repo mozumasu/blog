@@ -9,6 +9,41 @@ export async function getPosts(): Promise<Post[]> {
 }
 
 export const postUrl = (post: Post) => `/posts/${post.id}/`;
+
+/** 記事一覧の 1 行。このブログの記事と、ほかのサイトに書いた記事を同じ形で並べる */
+export interface ListItem {
+  title: string;
+  description?: string;
+  date: Date;
+  tags: string[];
+  href: string;
+  draft: boolean;
+  /** ほかのサイトの記事なら、そのサイトの名前 */
+  site?: string;
+}
+
+export const postItem = (post: Post): ListItem => ({
+  title: post.data.title,
+  description: post.data.description,
+  date: post.data.date,
+  tags: post.data.tags,
+  href: postUrl(post),
+  draft: post.data.draft,
+});
+
+/** このブログの記事とほかのサイトの記事を、新しい順に返す */
+export async function getListItems(): Promise<ListItem[]> {
+  const external = (await getCollection("external")).map(({ data }) => ({
+    title: data.title,
+    description: data.description,
+    date: data.date,
+    tags: [],
+    href: data.url,
+    draft: false,
+    site: data.site,
+  }));
+  return [...(await getPosts()).map(postItem), ...external].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+}
 export const tagUrl = (tag: string) => `/tags/${encodeURIComponent(tag)}/`;
 
 /** 2026.12.07 の形 (mozumasu.com / talks のカードと揃える) */
